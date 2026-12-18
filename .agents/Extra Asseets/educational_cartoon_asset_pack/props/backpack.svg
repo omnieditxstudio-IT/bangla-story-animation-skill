@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 420" role="img" aria-labelledby="title desc">
+<title id="title">School Backpack</title><desc id="desc">A cute coral and blue school backpack with front pocket, zipper and shoulder straps.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M106 118 Q111 44 181 44 Q249 44 255 118" fill="none" stroke="#355b8a" stroke-width="20"/><path d="M96 117 Q55 132 55 190 L55 338 Q55 367 85 369 H275 Q305 367 305 338 V190 Q305 132 264 117 Q181 90 96 117Z" fill="#d76e60"/><path d="M111 225 Q181 204 249 225 L254 321 Q181 347 106 321Z" fill="#e9a84b"/><path d="M105 220 Q181 194 257 220" fill="none" stroke="#fff0d5" stroke-width="6"/><path d="M181 237V307" stroke="#9b5349" stroke-width="5"/><path d="M76 165 Q91 143 111 150 M286 165 Q271 143 251 150" fill="none" stroke="#f3b18e" stroke-width="8"/><path d="M90 369L90 394 M270 369L270 394" stroke="#355b8a" stroke-width="12"/></g>
+</svg>

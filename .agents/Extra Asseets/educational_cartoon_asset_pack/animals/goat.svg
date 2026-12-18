@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 300" role="img" aria-labelledby="title desc">
+<title id="title">Friendly Goat</title><desc id="desc">A small cream-and-brown goat standing in profile with little horns and a beard.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="236" cy="272" rx="155" ry="10" fill="#5b6657" opacity=".13" stroke="none"/>
+<path d="M117 130 Q142 94 202 100 L315 111 Q352 119 365 159 L351 216 Q308 238 222 231 Q150 231 121 202Z" fill="#f0e4c9"/>
+<path d="M132 142 Q158 123 190 129 Q206 142 196 166 Q173 181 138 169Z M270 121 Q303 118 322 143 L305 177 Q274 176 253 159Z" fill="#a96e48" stroke="none"/>
+<path d="M122 187 L116 249 Q118 263 134 263 Q147 261 145 245 L157 204 M210 220 L208 253 Q210 266 225 265 Q239 263 235 247 L242 224 M308 214 L321 251 Q329 264 343 256 Q352 248 342 235 L335 198" fill="#f0e4c9"/>
+<path d="M352 128 Q385 96 415 114 Q435 129 419 154 L395 177 L363 170Z" fill="#f0e4c9"/>
+<path d="M379 116 Q391 79 408 68 Q415 63 416 75 L405 118" fill="#c49b62"/><path d="M366 117 Q348 85 355 67 Q359 57 369 72 L384 116" fill="#c49b62"/>
+<path d="M386 153 Q403 143 414 157 Q409 184 391 194 Q378 180 386 153Z" fill="#f7edd7"/><path d="M391 183 Q397 207 385 216" fill="none" stroke="#a96e48" stroke-width="8"/>
+<ellipse cx="402" cy="139" rx="6" ry="8" fill="#29252a" stroke="none"/><path d="M415 159 Q426 164 423 174" fill="none" stroke="#ad6954" stroke-width="4"/>
+<path d="M118 244 L113 270 L146 270 L145 252 M207 249 L203 272 L238 272 L234 253 M319 246 L324 270 L354 267 L345 246" fill="#51434a"/>
+<path d="M357 125 Q340 106 325 107" fill="none" stroke="#f8f1e3" stroke-width="5"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 280" role="img" aria-labelledby="title desc">
+<title id="title">Stack of Books</title><desc id="desc">Three colorful school books stacked together with simple illustrated spines.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="6" stroke-linejoin="round"><path d="M55 191L306 191L335 229L82 229Z" fill="#3d7792"/><path d="M82 229L335 229L330 251L78 251Z" fill="#f0dfbc"/><path d="M78 130L332 130L359 169L101 169Z" fill="#df9b4d"/><path d="M101 169L359 169L354 190L98 190Z" fill="#fff1d7"/><path d="M87 72L304 72L330 108L104 108Z" fill="#b95b50"/><path d="M104 108L330 108L326 131L101 131Z" fill="#fff1d7"/><path d="M130 84H273 M120 143H300 M115 206H300" stroke="#fff0d4" stroke-width="5" opacity=".7"/></g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
+<title id="title">Friendly Bird</title><desc id="desc">A cheerful small yellow bird perched on a branch, with simple rounded feathers.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M58 254 Q170 222 306 248" fill="none" stroke="#8a6245" stroke-width="15"/><path d="M116 247 L105 270 M257 247 L269 270" stroke="#8a6245" stroke-width="8"/>
+<path d="M147 216 Q133 233 126 248 M153 219 Q166 235 172 248" fill="none" stroke="#d28e42" stroke-width="7"/>
+<ellipse cx="178" cy="156" rx="86" ry="78" fill="#edc24f"/><path d="M119 169 Q151 109 224 145 Q244 178 222 215 Q167 244 119 169Z" fill="#e6a949"/>
+<path d="M251 151 Q292 126 313 148 Q291 170 250 174Z" fill="#d78b42"/><path d="M105 119 Q76 77 111 79 Q142 86 153 115Z" fill="#e6a949"/>
+<ellipse cx="209" cy="139" rx="13" ry="17" fill="#fffdf5"/><ellipse cx="212" cy="141" rx="6" ry="9" fill="#29252a" stroke="none"/><circle cx="214" cy="137" r="2.5" fill="#fff" stroke="none"/>
+<path d="M267 172 Q253 191 235 184" fill="none" stroke="#a56d42" stroke-width="4"/><path d="M168 210 Q201 231 226 201" fill="none" stroke="#fff0c6" stroke-width="5"/>
+</g>
+</svg>

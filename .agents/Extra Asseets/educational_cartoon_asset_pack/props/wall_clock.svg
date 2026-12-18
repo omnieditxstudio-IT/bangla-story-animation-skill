@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+<title id="title">Wall Clock</title><desc id="desc">A round wall clock with warm cream face, dark outline and simple hands.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="8"><circle cx="150" cy="150" r="122" fill="#fff7e7"/><circle cx="150" cy="150" r="105" fill="#f2e4c9" stroke="#c39a66" stroke-width="4"/><g stroke-width="5" stroke-linecap="round"><path d="M150 48V61 M150 239V252 M48 150H61 M239 150H252"/><path d="M150 150V88 M150 150L201 176" stroke-width="9"/></g><circle cx="150" cy="150" r="9" fill="#59433d"/></g>
+</svg>

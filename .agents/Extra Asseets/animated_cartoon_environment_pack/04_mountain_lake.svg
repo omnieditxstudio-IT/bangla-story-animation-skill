@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Mountain Lake — Animated Cartoon Environment</title><desc id="desc">A calm illustrated mountain lake with layered peaks, drifting clouds, softly rippling water, pine trees and swaying shoreline reeds.</desc>
+<defs>
+<linearGradient id="lakeSky" x2="0" y2="1"><stop stop-color="#a9d2e4"/><stop offset=".66" stop-color="#e5eacb"/><stop offset="1" stop-color="#f2dcae"/></linearGradient>
+<linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#8faeb0"/><stop offset="1" stop-color="#668a83"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#7eb8bb"/><stop offset="1" stop-color="#477f83"/></linearGradient>
+<linearGradient id="pine" x2="0" y2="1"><stop stop-color="#57916d"/><stop offset="1" stop-color="#315f51"/></linearGradient>
+</defs>
+<style>
+  .outline{stroke:#59443b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+  .fine{stroke:#785748;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .cloud{animation:cloud-drift 38s linear infinite;transform-box:fill-box}
+  .cloud.slow{animation-duration:54s;animation-direction:reverse}
+  .sway{transform-box:fill-box;transform-origin:50% 100%;animation:leaf-sway 5.4s ease-in-out infinite alternate}
+  .sway.delay{animation-delay:-2.1s}
+  .grass{transform-box:fill-box;transform-origin:50% 100%;animation:grass-sway 2.8s ease-in-out infinite alternate}
+  .grass.d2{animation-delay:-1.2s}.grass.d3{animation-delay:-2s}
+  .flutter{transform-box:fill-box;transform-origin:50% 50%;animation:flutter 1.15s ease-in-out infinite alternate}
+  .float{animation:float 7s ease-in-out infinite alternate}
+  .twinkle{animation:twinkle 3.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  .ripple{animation:ripple 7s ease-in-out infinite alternate}
+  .firefly{animation:firefly 8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  .ray{animation:ray-glow 8s ease-in-out infinite alternate}
+  @keyframes cloud-drift{from{transform:translateX(-65px)}to{transform:translateX(95px)}}
+  @keyframes leaf-sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+  @keyframes grass-sway{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+  @keyframes flutter{from{transform:scaleX(.55) rotate(-5deg)}to{transform:scaleX(1) rotate(8deg)}}
+  @keyframes float{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+  @keyframes twinkle{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.18)}}
+  @keyframes ripple{from{transform:translateX(-22px);opacity:.25}to{transform:translateX(28px);opacity:.85}}
+  @keyframes firefly{0%{transform:translate(0,0);opacity:.25}45%{transform:translate(18px,-22px);opacity:1}100%{transform:translate(-13px,-38px);opacity:.4}}
+  @keyframes ray-glow{from{opacity:.12}to{opacity:.3}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+<g stroke-linejoin="round">
+<rect width="1280" height="720" fill="url(#lakeSky)"/><circle cx="210" cy="132" r="48" fill="#f7cc70" stroke="#81634b" stroke-width="5"/><circle cx="210" cy="132" r="78" fill="#fff1c4" opacity=".25"/>
+<g class="cloud" transform="translate(390 75) scale(0.72)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g><g class="cloud slow" transform="translate(860 135) scale(0.58)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g><g class="cloud" transform="translate(40 245) scale(0.42)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g>
+<!-- distant mountain ridges -->
+<path d="M0 430L175 220L280 340L435 150L610 415L765 208L930 397L1088 180L1280 430V530H0Z" fill="#a5b9ad" stroke="#617f79" stroke-width="7"/>
+<path d="M125 280L175 220L218 271L188 257L170 270L155 254Z M372 232L435 150L506 260L459 235L433 246L409 224Z M704 285L765 208L832 295L788 273L765 288L745 268Z M1024 262L1088 180L1160 270L1116 248L1088 264L1064 244Z" fill="#f7f0db" stroke="#7d9890" stroke-width="4"/>
+<path d="M0 420Q190 360 390 435Q610 370 800 432Q1020 360 1280 420V540H0Z" fill="#71977d" stroke="#537b66" stroke-width="6"/>
+<!-- lake -->
+<path d="M0 470Q190 440 360 465Q560 430 740 468Q1010 430 1280 465V720H0Z" fill="url(#water)" stroke="#4c7772" stroke-width="6"/>
+<g fill="none" stroke-linecap="round"><path class="ripple" d="M110 525Q170 510 230 525T350 525 M430 575Q500 558 570 575T710 575 M760 515Q830 499 900 515T1040 515 M1010 625Q1070 611 1130 625T1240 625" stroke="#d6ece0" stroke-width="6"/><path class="ripple" style="animation-delay:-3s" d="M250 660Q320 645 390 660T530 660 M630 500Q690 486 750 500T870 500" stroke="#b9ded8" stroke-width="4"/></g>
+<!-- near shore -->
+<path d="M0 580Q190 548 360 590Q530 620 700 585Q900 555 1080 590Q1180 610 1280 580V720H0Z" fill="#a6b77b" stroke="#6e8b61" stroke-width="6"/>
+<path d="M0 640Q230 610 410 646Q620 674 800 642Q1040 608 1280 650V720H0Z" fill="#779b68"/>
+<!-- pine tree silhouettes -->
+<g stroke="#3e6654" stroke-width="6" stroke-linejoin="round"><path d="M80 620L142 365L205 620Z" fill="url(#pine)"/><path d="M95 530L142 285L190 530Z" fill="#4e8664"/><path d="M105 435L142 205L178 435Z" fill="#60956d"/><path d="M1100 630L1165 350L1230 630Z" fill="url(#pine)"/><path d="M1115 530L1165 280L1215 530Z" fill="#4e8664"/><path d="M1128 430L1165 190L1202 430Z" fill="#60956d"/></g>
+<!-- tree bough accents -->
+<g class="sway" fill="none" stroke="#9bc18b" stroke-width="5" stroke-linecap="round"><path d="M130 382L142 316L158 382 M1155 398L1165 328L1182 398"/></g>
+<!-- reeds and stones -->
+<g fill="none" stroke="#477b58" stroke-width="6" stroke-linecap="round"><g class="grass"><path d="M300 700Q270 630 286 598M320 700Q340 630 356 612M1000 700Q980 632 990 602M1020 700Q1045 642 1060 616"/></g></g>
+<g fill="#d9c69a" stroke="#89765c" stroke-width="4"><ellipse cx="440" cy="655" rx="42" ry="15"/><ellipse cx="870" cy="680" rx="54" ry="17"/><ellipse cx="930" cy="656" rx="27" ry="11"/></g>
+</g>
+</svg>

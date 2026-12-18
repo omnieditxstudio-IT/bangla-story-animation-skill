@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Living Room Background</title><desc id="desc">A cosy cartoon living room with orange sofa, window, framed picture, plant and small table.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke-linejoin="round">
+<rect width="1280" height="720" fill="#f5ecd9"/><path d="M0 560H1280V720H0Z" fill="#bc8051"/><path d="M0 590H1280 M0 660H1280" stroke="#94613e" stroke-width="5" opacity=".35"/>
+<g fill="#e7d8bb" opacity=".42"><circle cx="90" cy="100" r="3"/><circle cx="210" cy="195" r="3"/><circle cx="390" cy="135" r="3"/><circle cx="910" cy="120" r="3"/><circle cx="1150" cy="230" r="3"/><circle cx="1020" cy="400" r="3"/></g>
+<!-- window --> <rect x="65" y="82" width="340" height="345" rx="10" fill="#fff4df" stroke="#59433d" stroke-width="12"/><rect x="82" y="99" width="306" height="311" fill="#a9d7df"/><path d="M235 99V410 M82 245H388" stroke="#59433d" stroke-width="10"/><circle cx="315" cy="158" r="39" fill="#f3c64f"/><path d="M91 360 Q156 282 231 358 Q291 300 380 350 V410 H91Z" fill="#6c9b70"/>
+<!-- sofa --> <path d="M140 450 Q140 419 174 419 H1105 Q1140 419 1140 454 V600 H140Z" fill="#cf5e41" stroke="#59433d" stroke-width="12"/><rect x="90" y="476" width="118" height="174" rx="45" fill="#c9543e" stroke="#59433d" stroke-width="10"/><rect x="1080" y="476" width="118" height="174" rx="45" fill="#c9543e" stroke="#59433d" stroke-width="10"/><path d="M385 435V602 M850 435V602" stroke="#e88763" stroke-width="8"/>
+<!-- picture --> <rect x="820" y="94" width="300" height="210" rx="8" fill="#fff6e7" stroke="#7b5542" stroke-width="11"/><rect x="838" y="112" width="264" height="174" fill="#acd9e5"/><circle cx="1045" cy="153" r="25" fill="#eab34a"/><path d="M860 246H1082" stroke="#4e8b9b" stroke-width="12"/><path d="M936 234 L962 165 L1017 234Z" fill="#fff4df" stroke="#59433d" stroke-width="5"/><path d="M961 165V245" stroke="#59433d" stroke-width="5"/>
+<!-- side table --> <path d="M1000 580H1220V606H1000Z" fill="#99603e" stroke="#59433d" stroke-width="7"/><path d="M1025 606V685 M1195 606V685" stroke="#59433d" stroke-width="10"/><path d="M1135 579 Q1105 526 1135 480 Q1165 531 1145 580 M1142 579 Q1180 508 1210 513 Q1203 557 1150 589" fill="#4f9a71" stroke="#315f4c" stroke-width="5"/><path d="M1115 578H1170L1162 632H1122Z" fill="#c9654b" stroke="#59433d" stroke-width="6"/>
+</g>
+</svg>

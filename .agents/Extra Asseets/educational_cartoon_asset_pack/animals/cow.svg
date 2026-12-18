@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 330" role="img" aria-labelledby="title desc">
+<title id="title">Friendly Cow</title><desc id="desc">A friendly black-and-white spotted cow standing with little horns and a pink muzzle.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="245" cy="302" rx="166" ry="10" fill="#5b6657" opacity=".13" stroke="none"/>
+<path d="M108 137 Q143 101 222 108 L342 124 Q382 135 386 197 L366 244 Q273 270 144 245 L106 209Z" fill="#fff7e8"/>
+<path d="M147 122 Q178 104 212 130 Q230 158 196 181 Q160 190 139 166Z M275 139 Q318 111 346 146 Q357 179 323 193 Q289 192 273 169Z" fill="#49424a" stroke="none"/>
+<path d="M145 226 L139 285 Q140 299 156 299 Q171 297 168 282 L180 241 M226 244 L225 285 Q228 300 245 298 Q258 295 251 281 L256 247 M334 240 L343 284 Q347 299 361 293 Q374 288 363 273 L360 230" fill="#fff7e8"/>
+<path d="M376 148 Q413 115 446 138 L460 180 Q447 209 415 207 L380 188Z" fill="#fff7e8"/><path d="M391 132 Q388 99 407 91 Q418 89 415 105 L411 137 M431 131 Q445 99 459 108 Q466 119 448 142" fill="#d3b47a"/>
+<ellipse cx="430" cy="177" rx="30" ry="22" fill="#e58f90"/><ellipse cx="414" cy="145" rx="7" ry="9" fill="#fff"/><ellipse cx="446" cy="145" rx="7" ry="9" fill="#fff"/><circle cx="416" cy="147" r="3.5" fill="#29252a" stroke="none"/><circle cx="448" cy="147" r="3.5" fill="#29252a" stroke="none"/>
+<ellipse cx="420" cy="177" rx="4" ry="5" fill="#955a58" stroke="none"/><ellipse cx="440" cy="177" rx="4" ry="5" fill="#955a58" stroke="none"/>
+<path d="M150 282 L132 307 L167 307 L168 291 M228 282 L218 307 L252 307 L251 289 M342 280 L339 306 L374 306 L365 285" fill="#56464a"/>
+<path d="M112 151 Q83 128 76 153" fill="none" stroke="#59433d" stroke-width="6"/>
+</g>
+</svg>

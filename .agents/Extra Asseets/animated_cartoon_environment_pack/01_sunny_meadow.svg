@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Sunny Meadow — Animated Cartoon Environment</title><desc id="desc">A warm pastel countryside meadow with a drifting cloud sky, round trees, a small cottage, swaying grasses and fluttering butterflies.</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9d9e7"/><stop offset=".62" stop-color="#e4efd0"/><stop offset="1" stop-color="#f7e8b8"/></linearGradient>
+<radialGradient id="sunGlow"><stop stop-color="#fff4bb" stop-opacity=".9"/><stop offset="1" stop-color="#fff4bb" stop-opacity="0"/></radialGradient>
+<linearGradient id="hillBack" x2="0" y2="1"><stop stop-color="#a9c982"/><stop offset="1" stop-color="#8fb57a"/></linearGradient>
+<linearGradient id="hillFront" x2="0" y2="1"><stop stop-color="#82b56f"/><stop offset="1" stop-color="#5f985e"/></linearGradient>
+<linearGradient id="treeTrunk" x2="1" y2="1"><stop stop-color="#9b6a47"/><stop offset="1" stop-color="#704a39"/></linearGradient>
+<radialGradient id="leaf"><stop stop-color="#93c77f"/><stop offset="1" stop-color="#4f9466"/></radialGradient>
+</defs>
+<style>
+  .outline{stroke:#59443b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+  .fine{stroke:#785748;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .cloud{animation:cloud-drift 38s linear infinite;transform-box:fill-box}
+  .cloud.slow{animation-duration:54s;animation-direction:reverse}
+  .sway{transform-box:fill-box;transform-origin:50% 100%;animation:leaf-sway 5.4s ease-in-out infinite alternate}
+  .sway.delay{animation-delay:-2.1s}
+  .grass{transform-box:fill-box;transform-origin:50% 100%;animation:grass-sway 2.8s ease-in-out infinite alternate}
+  .grass.d2{animation-delay:-1.2s}.grass.d3{animation-delay:-2s}
+  .flutter{transform-box:fill-box;transform-origin:50% 50%;animation:flutter 1.15s ease-in-out infinite alternate}
+  .float{animation:float 7s ease-in-out infinite alternate}
+  .twinkle{animation:twinkle 3.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  .ripple{animation:ripple 7s ease-in-out infinite alternate}
+  .firefly{animation:firefly 8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  .ray{animation:ray-glow 8s ease-in-out infinite alternate}
+  @keyframes cloud-drift{from{transform:translateX(-65px)}to{transform:translateX(95px)}}
+  @keyframes leaf-sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+  @keyframes grass-sway{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+  @keyframes flutter{from{transform:scaleX(.55) rotate(-5deg)}to{transform:scaleX(1) rotate(8deg)}}
+  @keyframes float{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+  @keyframes twinkle{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.18)}}
+  @keyframes ripple{from{transform:translateX(-22px);opacity:.25}to{transform:translateX(28px);opacity:.85}}
+  @keyframes firefly{0%{transform:translate(0,0);opacity:.25}45%{transform:translate(18px,-22px);opacity:1}100%{transform:translate(-13px,-38px);opacity:.4}}
+  @keyframes ray-glow{from{opacity:.12}to{opacity:.3}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+<g stroke-linejoin="round">
+<rect width="1280" height="720" fill="url(#sky)"/>
+<circle cx="1030" cy="130" r="125" fill="url(#sunGlow)"/><circle cx="1030" cy="130" r="54" fill="#f6ca62" stroke="#815d42" stroke-width="6"/>
+<g stroke="#e7ae53" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M1030 45V25 M1030 235V215 M945 130H925 M1135 130H1115 M970 70L955 55 M1090 190L1105 205 M1090 70L1105 55 M970 190L955 205"/></g>
+<g class="cloud" transform="translate(90 100) scale(0.85)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g><g class="cloud slow" transform="translate(460 62) scale(0.62)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g><g class="cloud" transform="translate(800 190) scale(0.52)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g>
+<path d="M0 390 Q150 300 330 370 Q510 285 680 370 Q900 285 1060 360 Q1170 330 1280 365 V720 H0Z" fill="url(#hillBack)" stroke="#668f68" stroke-width="5"/>
+<path d="M0 480 Q190 395 385 480 Q590 390 790 472 Q1025 380 1280 472 V720 H0Z" fill="url(#hillFront)" stroke="#527f58" stroke-width="6"/>
+<path d="M440 720 Q540 630 620 590 Q710 555 770 720Z" fill="#d9bd87" stroke="#9b805e" stroke-width="5"/>
+<!-- distant cottage -->
+<g transform="translate(865 340)"><path d="M0 55L76 0L152 55V142H0Z" fill="#f4d9ad" stroke="#684e42" stroke-width="6"/><path d="M-12 57L76 -10L164 57" fill="#bb7159" stroke="#684e42" stroke-width="7"/><rect x="57" y="84" width="38" height="58" rx="3" fill="#91664b" stroke="#684e42" stroke-width="5"/><rect x="15" y="74" width="31" height="29" fill="#a8d8df" stroke="#684e42" stroke-width="4"/><path d="M30 74V103M15 88H46" stroke="#684e42" stroke-width="3"/></g>
+<!-- left tree -->
+<g transform="translate(70 210)"><path d="M98 340Q115 270 105 210Q86 155 90 92L125 92Q126 172 145 213Q151 281 175 340Z" fill="url(#treeTrunk)" stroke="#604437" stroke-width="7"/><path d="M116 230Q64 187 47 143 M126 190Q174 143 187 111" fill="none" stroke="#805438" stroke-width="18" stroke-linecap="round"/>
+<g class="sway"><circle cx="66" cy="102" r="72" fill="#6ca66e" stroke="#426f50" stroke-width="7"/><circle cx="137" cy="70" r="82" fill="url(#leaf)" stroke="#426f50" stroke-width="7"/><circle cx="199" cy="119" r="65" fill="#77b47a" stroke="#426f50" stroke-width="7"/><circle cx="116" cy="140" r="74" fill="#80b879" stroke="#426f50" stroke-width="7"/><path d="M45 86Q75 52 108 75M131 53Q162 29 188 60M166 140Q194 113 218 133" fill="none" stroke="#b8d58c" stroke-width="5" stroke-linecap="round" opacity=".7"/></g></g>
+<!-- right tree -->
+<g transform="translate(1080 250)"><path d="M35 310Q52 240 44 172Q32 112 50 42L85 42Q82 132 100 180Q102 247 128 310Z" fill="url(#treeTrunk)" stroke="#604437" stroke-width="7"/><g class="sway delay"><circle cx="8" cy="85" r="65" fill="#659f68" stroke="#426f50" stroke-width="7"/><circle cx="77" cy="38" r="81" fill="#85b97a" stroke="#426f50" stroke-width="7"/><circle cx="139" cy="96" r="64" fill="#6fa86f" stroke="#426f50" stroke-width="7"/><circle cx="71" cy="117" r="70" fill="#79b276" stroke="#426f50" stroke-width="7"/></g></g>
+<!-- swaying flowers and grass -->
+<g fill="none" stroke-linecap="round"><g class="grass" stroke="#477c4f" stroke-width="6"><path d="M95 720Q70 650 88 598 M105 720Q125 650 147 620 M1110 720Q1080 655 1096 602 M1125 720Q1155 658 1178 632"/></g><g class="grass d2" stroke="#4c8956" stroke-width="5"><path d="M310 720Q285 650 295 625 M330 720Q345 665 368 640 M925 720Q900 660 913 630 M947 720Q970 660 987 638"/></g></g>
+<g stroke="#597c4d" stroke-width="5"><path d="M190 720L190 655 M235 720L235 676 M1030 720L1030 656 M1215 720L1215 670"/></g>
+<g fill="#f7d36e" stroke="#a96e49" stroke-width="3"><circle cx="190" cy="645" r="11"/><circle cx="178" cy="655" r="9"/><circle cx="202" cy="655" r="9"/><circle cx="235" cy="666" r="10"/><circle cx="1030" cy="646" r="11"/><circle cx="1018" cy="656" r="9"/><circle cx="1042" cy="656" r="9"/><circle cx="1215" cy="660" r="10"/></g>
+<g class="flutter" transform="translate(545 340)"><ellipse cx="0" cy="0" rx="4" ry="17" fill="#59443b"/><path d="M-3 -3Q-43 -42 -42 -7Q-38 15 -3 4Z" fill="#f2a66c" stroke="#59443b" stroke-width="3"/><path d="M3 -3Q43 -42 42 -7Q38 15 3 4Z" fill="#e9c66b" stroke="#59443b" stroke-width="3"/><path d="M-3 -13Q-20 -36 -25 -27M3 -13Q20 -36 25 -27" fill="none" stroke="#59443b" stroke-width="2.5"/></g>
+<g class="flutter" style="animation-delay:-.6s" transform="translate(720 420) scale(.72)"><ellipse cx="0" cy="0" rx="4" ry="16" fill="#59443b"/><path d="M-3 0Q-38 -40 -36 -7Q-32 15 -3 5Z" fill="#93c4ce" stroke="#59443b" stroke-width="3"/><path d="M3 0Q38 -40 36 -7Q32 15 3 5Z" fill="#f2c56e" stroke="#59443b" stroke-width="3"/></g>
+</g>
+</svg>

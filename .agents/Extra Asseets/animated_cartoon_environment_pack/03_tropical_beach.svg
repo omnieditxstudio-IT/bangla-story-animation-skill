@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Sunny Beach — Animated Cartoon Environment</title><desc id="desc">A pastel tropical beach with moving ocean ripples, softly swaying palm fronds, drifting clouds, sandy shore and seashells.</desc>
+<defs>
+<linearGradient id="beachSky" x2="0" y2="1"><stop stop-color="#9ed4e4"/><stop offset=".68" stop-color="#f4e4c1"/><stop offset="1" stop-color="#f9d9a3"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#69b9c5"/><stop offset="1" stop-color="#287f91"/></linearGradient>
+<linearGradient id="sand" x2="0" y2="1"><stop stop-color="#f2d79d"/><stop offset="1" stop-color="#dcb77d"/></linearGradient>
+<linearGradient id="palm" x2="1" y2="1"><stop stop-color="#a8794f"/><stop offset="1" stop-color="#76503a"/></linearGradient>
+</defs>
+<style>
+  .outline{stroke:#59443b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+  .fine{stroke:#785748;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .cloud{animation:cloud-drift 38s linear infinite;transform-box:fill-box}
+  .cloud.slow{animation-duration:54s;animation-direction:reverse}
+  .sway{transform-box:fill-box;transform-origin:50% 100%;animation:leaf-sway 5.4s ease-in-out infinite alternate}
+  .sway.delay{animation-delay:-2.1s}
+  .grass{transform-box:fill-box;transform-origin:50% 100%;animation:grass-sway 2.8s ease-in-out infinite alternate}
+  .grass.d2{animation-delay:-1.2s}.grass.d3{animation-delay:-2s}
+  .flutter{transform-box:fill-box;transform-origin:50% 50%;animation:flutter 1.15s ease-in-out infinite alternate}
+  .float{animation:float 7s ease-in-out infinite alternate}
+  .twinkle{animation:twinkle 3.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  .ripple{animation:ripple 7s ease-in-out infinite alternate}
+  .firefly{animation:firefly 8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  .ray{animation:ray-glow 8s ease-in-out infinite alternate}
+  @keyframes cloud-drift{from{transform:translateX(-65px)}to{transform:translateX(95px)}}
+  @keyframes leaf-sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+  @keyframes grass-sway{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+  @keyframes flutter{from{transform:scaleX(.55) rotate(-5deg)}to{transform:scaleX(1) rotate(8deg)}}
+  @keyframes float{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+  @keyframes twinkle{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.18)}}
+  @keyframes ripple{from{transform:translateX(-22px);opacity:.25}to{transform:translateX(28px);opacity:.85}}
+  @keyframes firefly{0%{transform:translate(0,0);opacity:.25}45%{transform:translate(18px,-22px);opacity:1}100%{transform:translate(-13px,-38px);opacity:.4}}
+  @keyframes ray-glow{from{opacity:.12}to{opacity:.3}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+<g stroke-linejoin="round">
+<rect width="1280" height="720" fill="url(#beachSky)"/><circle cx="1010" cy="118" r="55" fill="#f6ce71" stroke="#8c6748" stroke-width="6"/><circle cx="1010" cy="118" r="93" fill="#fff0bd" opacity=".24"/>
+<g class="cloud" transform="translate(120 100) scale(0.8)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g><g class="cloud slow" transform="translate(620 65) scale(0.55)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g><g class="cloud" transform="translate(930 215) scale(0.46)">
+      <path d="M12 60 Q-3 56 2 39 Q6 24 23 25 Q25 5 49 5 Q69 4 76 24 Q98 11 113 28 Q132 27 134 46 Q136 62 117 65Z" fill="#fff6e5" stroke="#70574a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 44 Q42 36 55 43 M83 42 Q98 34 111 43" fill="none" stroke="#e9cdb0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g>
+<!-- distant island -->
+<path d="M0 354Q140 290 270 330Q390 284 520 345Q630 315 735 358V460H0Z" fill="#90b98b" stroke="#61836c" stroke-width="5"/>
+<path d="M700 365Q810 300 900 342Q1010 292 1120 342Q1210 318 1280 355V465H700Z" fill="#7fab85" stroke="#61836c" stroke-width="5"/>
+<!-- ocean -->
+<path d="M0 385Q170 365 340 392Q530 365 710 390Q925 365 1080 390Q1180 375 1280 386V565H0Z" fill="url(#sea)" stroke="#4e7f78" stroke-width="6"/>
+<g fill="none" stroke-linecap="round"><path class="ripple" d="M40 440Q95 426 150 440T260 440 M390 472Q450 458 510 472T630 472 M780 425Q840 410 900 425T1020 425 M1010 500Q1070 488 1130 500T1240 500" stroke="#d9f1e7" stroke-width="6"/><path class="ripple" style="animation-delay:-2s" d="M165 520Q215 507 265 520T365 520 M555 420Q605 408 655 420T755 420 M870 540Q925 526 980 540T1090 540" stroke="#b9e5df" stroke-width="4"/></g>
+<!-- foamy shore and beach -->
+<path d="M0 540Q180 515 360 548Q560 580 720 545Q900 515 1060 555Q1170 580 1280 548V720H0Z" fill="url(#sand)" stroke="#a9835d" stroke-width="6"/>
+<path d="M0 540Q180 515 360 548Q560 580 720 545Q900 515 1060 555Q1170 580 1280 548" fill="none" stroke="#fff1d1" stroke-width="13" stroke-linecap="round" stroke-dasharray="18 15"/>
+<!-- left palm -->
+<g transform="translate(125 260)"><path d="M78 390Q100 300 90 220Q84 145 50 72" fill="none" stroke="url(#palm)" stroke-width="39" stroke-linecap="round"/><path d="M84 390Q101 280 90 206Q83 150 56 72" fill="none" stroke="#4f372e" stroke-width="4" opacity=".45"/>
+<g class="sway" transform="translate(50 72)" fill="none" stroke="#477e55" stroke-width="17" stroke-linecap="round"><path d="M0 0Q-110 -85 -190 -30Q-95 -20 -12 12"/><path d="M0 0Q-72 -132 -22 -178Q-15 -90 13 4"/><path d="M0 0Q40 -135 115 -152Q70 -75 10 9"/><path d="M0 0Q132 -80 190 -22Q95 -30 10 14"/><path d="M0 0Q118 65 126 137Q55 83 0 10"/><path d="M0 0Q-24 115 -89 152Q-53 65 -8 4"/></g></g>
+<!-- right palm -->
+<g transform="translate(1060 310)"><path d="M95 380Q70 290 95 205Q111 132 142 65" fill="none" stroke="url(#palm)" stroke-width="42" stroke-linecap="round"/><g class="sway delay" transform="translate(142 65) scale(.93)" fill="none" stroke="#4c8559" stroke-width="17" stroke-linecap="round"><path d="M0 0Q-110 -85 -190 -30Q-95 -20 -12 12"/><path d="M0 0Q-72 -132 -22 -178Q-15 -90 13 4"/><path d="M0 0Q40 -135 115 -152Q70 -75 10 9"/><path d="M0 0Q132 -80 190 -22Q95 -30 10 14"/><path d="M0 0Q118 65 126 137Q55 83 0 10"/><path d="M0 0Q-24 115 -89 152Q-53 65 -8 4"/></g></g>
+<!-- small dunes, shells and beach grass -->
+<path d="M0 620Q190 585 340 620Q500 650 660 612Q870 590 1020 625Q1170 655 1280 620V720H0Z" fill="#e7c88f" opacity=".7"/>
+<g fill="#fff0d1" stroke="#9d7655" stroke-width="4"><path d="M390 634Q405 602 425 634Q446 602 460 638Q435 660 390 634Z"/><path d="M835 668Q850 638 868 667Q887 638 901 669Q875 690 835 668Z"/><path d="M1110 604Q1120 584 1136 605Q1152 585 1166 610Q1145 629 1110 604Z"/></g>
+<g fill="none" stroke="#477b55" stroke-width="6" stroke-linecap="round"><g class="grass"><path d="M275 690Q250 632 264 610M275 690Q305 632 318 618M950 690Q930 635 942 615M950 690Q980 638 1000 620"/></g></g>
+<!-- distant gulls -->
+<g fill="none" stroke="#596c68" stroke-width="5" stroke-linecap="round"><path d="M405 250Q426 226 448 250Q470 225 492 250"/><path d="M530 290Q548 272 565 290Q583 272 600 290"/></g>
+</g>
+</svg>

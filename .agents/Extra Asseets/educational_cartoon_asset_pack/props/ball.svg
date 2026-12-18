@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+<title id="title">Play Ball</title><desc id="desc">A bright toy ball divided into simple curved colorful panels.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="7"><circle cx="150" cy="150" r="112" fill="#e7a64d"/><path d="M150 39 Q105 95 150 150 Q195 205 150 261 M39 150 Q95 105 150 150 Q205 195 261 150" fill="none" stroke="#fff1d5" stroke-width="11"/><path d="M84 61 Q148 115 150 150 Q152 195 218 239" fill="none" stroke="#ca5c4e" stroke-width="13"/></g>
+</svg>

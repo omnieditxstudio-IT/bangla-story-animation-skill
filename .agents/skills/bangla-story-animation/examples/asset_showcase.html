@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bangla Story Asset Studio — Visual Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100vw; height: 100vh; overflow: hidden; background: #141210; display: flex; align-items: center; justify-content: center; }
+    svg { width: 100%; height: 100%; max-width: 100vw; max-height: 100vh; aspect-ratio: 9 / 16; display: block; font-family: 'Hind Siliguri', 'Nirmala UI', sans-serif; }
+  </style>
+</head>
+<body>
+  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+  <script src="../resources/engine.js"></script>
+  <script src="../resources/fx.js"></script>
+  <script src="../resources/environments.js"></script>
+  <script src="../resources/cast_props.js"></script>
+  <script src="../resources/assets.js"></script>
+  <script>
+    const svg = document.getElementById('stage');
+    const E = window.BanglaEngine, FX = window.BanglaFX, ENV = window.BanglaEnvs, C = window.BanglaCast;
+
+    const SCENES = ['village_school', 'village_pond', 'city_kitchen', 'city_rooftop', 'city_train', 'graduation'];
+
+    window.renderShowcase = function (sceneName, t = 0.5) {
+      let body = '', chapter = '', sub = '';
+      if (sceneName === 'village_school') {
+        body = ENV.villageSchool({ w: 1080, h: 1920, t, mood: 'day' })
+          + C.animals.rooster(190, 1380, t, 1.0, 'right')
+          + C.animals.butterfly(820, 1080, t, 1.0)
+          + C.spawn('schoolTeacher', { t, x: 380, y: 1385, scale: 1.32, facing: 'right', mood: 'happy', pose: E.lerpPose('idle', 'talking', Math.sin(t * 1.6) * 0.5 + 0.5) })
+          + C.spawn('schoolBoy', { t, x: 645, y: 1390, scale: 1.15, facing: 'left', mood: 'happy', pose: 'idle' })
+          + C.spawn('schoolGirl', { t, x: 785, y: 1390, scale: 1.15, facing: 'left', mood: 'happy', pose: 'idle' })
+          + FX.sunRays(1080, 1920, t);
+        chapter = 'গ্রামের স্কুল'; sub = 'সকালের রোদে পতাকা আর স্বপ্ন দেখার শুরু।';
+      } else if (sceneName === 'village_pond') {
+        body = ENV.villagePondGhat({ w: 1080, h: 1920, t, mood: 'evening' })
+          + C.animals.duck(320, 1130, t, 1.0, 'right')
+          + C.animals.fishJump(540, 1185, t, 1.0)
+          + C.animals.butterfly(760, 1050, t, 0.95, '#FF9EBB')
+          + C.spawn('grandmother', { t, x: 375, y: 1410, scale: 1.28, facing: 'right', mood: 'happy', pose: 'idle' })
+          + C.spawn('villageGirl', { t, x: 650, y: 1415, scale: 1.18, facing: 'left', mood: 'happy', pose: 'pointing' });
+        chapter = 'শান বাঁধানো পুকুর ঘাট'; sub = 'বিকেলের পুকুরে শাপলা আর দাদির গল্প।';
+      } else if (sceneName === 'city_kitchen') {
+        body = ENV.cityKitchen({ w: 1080, h: 1920, t })
+          + C.objects.wallPendulumClock(885, 765, t)
+          + C.spawn('cityMother', { t, x: 625, y: 1395, scale: 1.38, facing: 'left', mood: 'neutral', pose: E.lerpPose('idle', 'working', Math.sin(t * 2) * 0.5 + 0.5) })
+          + C.objects.groceryBag(835, 1405)
+          + FX.floatingDust(1080, 1920, t);
+        chapter = 'মায়ের রান্নাঘর'; sub = 'নীরবে সবার জন্য রান্না করা এক মায়ের দিন।';
+      } else if (sceneName === 'city_rooftop') {
+        body = ENV.cityRooftop({ w: 1080, h: 1920, t, mood: 'evening' })
+          + C.animals.cat(210, 1405, t, 1.0, 'right')
+          + C.spawn('officeWorker', { t, x: 540, y: 1410, scale: 1.36, facing: 'right', mood: 'sad', pose: E.lerpPose('idle', 'thinking', Math.min(1, t)) })
+          + FX.sunRays(1080, 1920, t, { originX: 860, originY: 640 });
+        chapter = 'ঢাকার বিকেল • ছাদ'; sub = 'সন্ধ্যার বাতাসে দাঁড়িয়ে জীবনের হিসাব মেলানো।';
+      } else if (sceneName === 'city_train') {
+        body = ENV.cityTrainStation({ w: 1080, h: 1920, t, mood: 'evening', stationName: 'কমলাপুর স্টেশন' })
+          + C.objects.suitcase(310, 1420, '#3C5A73')
+          + C.spawn('collegeStudent', { t, x: 430, y: 1410, scale: 1.32, facing: 'right', mood: 'sad', pose: 'idle' })
+          + C.spawn('villageFather', { t, x: 690, y: 1410, scale: 1.34, facing: 'left', mood: 'worried', pose: 'pleading' });
+        chapter = 'বিদায়ের স্টেশন'; sub = 'স্বপ্ন পূরণের আশায় গ্রাম ছেড়ে শহরের পথে।';
+      } else {
+        body = ENV.graduationStage({ w: 1080, h: 1920, t })
+          + C.spawn('villageFather', { t, x: 315, y: 1395, scale: 1.3, facing: 'right', mood: 'happy', pose: 'idle' })
+          + C.spawn('collegeStudent', { t, x: 560, y: 1400, scale: 1.36, facing: 'left', mood: 'happy', pose: 'talking', rightProp: 'file' });
+        chapter = 'স্বপ্ন পূরণ'; sub = 'কষ্টের দিন শেষে বাবার মুখের হাসি।';
+      }
+
+      svg.innerHTML = E.defs('parchment-drama') + body + E.drawOverlays({
+        w: 1080, h: 1920, preset: 'parchment-drama', brand: 'বাংলা গল্প', chapter, subtitle: sub
+      });
+    };
+
+    // Full 6-second continuous multi-scene timeline (1s per showcase scene) for MP4 animation verification
+    window.renderFrame = function (t, rms) {
+      const idx = Math.min(SCENES.length - 1, Math.floor(t));
+      window.renderShowcase(SCENES[idx], t);
+    };
+
+    window.renderShowcase('village_school', 0.5);
+  </script>
+</body>
+</html>

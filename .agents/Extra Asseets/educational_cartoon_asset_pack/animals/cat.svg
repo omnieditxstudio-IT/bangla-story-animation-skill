@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 320" role="img" aria-labelledby="title desc">
+<title id="title">Friendly Cat</title><desc id="desc">A sitting orange and cream cat with pointed ears, stripes and a curled tail.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="204" cy="285" rx="112" ry="12" fill="#5b6657" opacity=".13" stroke="none"/>
+<path d="M282 248 Q354 263 365 222 Q373 188 346 184" fill="none" stroke="#d28a48" stroke-width="24"/><path d="M282 248 Q354 263 365 222" fill="none" stroke="#59433d" stroke-width="6"/>
+<path d="M125 166 Q112 122 143 104 Q170 91 208 105 Q254 91 282 126 Q303 159 284 240 Q273 282 210 282 Q144 282 127 241Z" fill="#df9b56"/>
+<path d="M142 106 L136 47 Q133 33 148 44 L188 83 M229 83 L272 45 Q287 35 282 56 L277 111Z" fill="#d78e4d"/><path d="M147 87 L145 57 L171 83 M245 83 L272 57 L268 92Z" fill="#e9a4a0" stroke="#59433d" stroke-width="4"/>
+<path d="M141 153 Q145 91 208 90 Q271 89 285 153 Q294 202 263 225 Q236 246 209 245 Q172 245 148 218 Q126 192 141 153Z" fill="#f2c58d"/>
+<g fill="#fffdf5" stroke="#59433d" stroke-width="4"><ellipse cx="179" cy="155" rx="14" ry="18"/><ellipse cx="239" cy="155" rx="14" ry="18"/></g><g fill="#283039" stroke="none"><ellipse cx="182" cy="158" rx="6" ry="10"/><ellipse cx="242" cy="158" rx="6" ry="10"/></g>
+<path d="M199 183 Q209 173 219 183 Q211 197 205 197Z" fill="#a65a5b"/><path d="M209 195 Q193 211 178 198 M209 195 Q225 211 242 198" fill="none" stroke="#59433d" stroke-width="4"/>
+<path d="M146 125 L169 141 M260 125 L244 141 M148 187 L117 182 M148 199 L115 204 M269 187 L301 181 M270 199 L304 204" fill="none" stroke="#a96a3c" stroke-width="6"/>
+<path d="M151 245 Q131 272 156 285 Q183 292 194 269 M222 271 Q240 292 267 282 Q283 269 268 247" fill="#f2c58d"/>
+</g>
+</svg>

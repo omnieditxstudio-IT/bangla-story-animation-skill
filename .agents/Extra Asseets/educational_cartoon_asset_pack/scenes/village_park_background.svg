@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Village Park Background</title><desc id="desc">A bright friendly village park with soft hills, trees, little houses, flowers and a winding path.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke-linejoin="round">
+<rect width="1280" height="720" fill="#cce5e5"/><circle cx="1060" cy="128" r="65" fill="#f4c85e"/>
+<path d="M0 410 Q190 315 360 405 Q560 300 740 405 Q1015 280 1280 390 V720 H0Z" fill="#86b77b"/><path d="M0 505 Q220 422 420 518 Q685 410 880 510 Q1080 435 1280 500 V720 H0Z" fill="#6c9d70"/>
+<!-- village house --> <path d="M110 342 L280 225 L450 342 V510 H110Z" fill="#f1d6a9" stroke="#59433d" stroke-width="9"/><path d="M83 347L280 202L478 347" fill="#b85f4c" stroke="#59433d" stroke-width="12"/><rect x="170" y="394" width="85" height="116" fill="#8b6147" stroke="#59433d" stroke-width="7"/><rect x="315" y="374" width="88" height="75" fill="#acd5de" stroke="#59433d" stroke-width="7"/><path d="M359 374V449 M315 412H403" stroke="#59433d" stroke-width="5"/>
+<!-- tree left --> <path d="M575 500V300" stroke="#875b3d" stroke-width="34" stroke-linecap="round"/><circle cx="570" cy="245" r="95" fill="#4f956e" stroke="#315e49" stroke-width="8"/><circle cx="495" cy="294" r="58" fill="#64a77a" stroke="#315e49" stroke-width="7"/><circle cx="642" cy="294" r="65" fill="#5a9e70" stroke="#315e49" stroke-width="7"/>
+<!-- tree right --> <path d="M1060 525V305" stroke="#875b3d" stroke-width="37" stroke-linecap="round"/><circle cx="1060" cy="240" r="108" fill="#4f956e" stroke="#315e49" stroke-width="8"/><circle cx="980" cy="292" r="63" fill="#69aa7a" stroke="#315e49" stroke-width="7"/><circle cx="1140" cy="294" r="67" fill="#5a9d70" stroke="#315e49" stroke-width="7"/>
+<!-- winding path --> <path d="M550 720 Q700 612 650 535 Q585 470 690 430 Q775 394 850 440 Q895 470 920 500" fill="none" stroke="#e7c995" stroke-width="110" stroke-linecap="round"/><path d="M550 720 Q700 612 650 535 Q585 470 690 430 Q775 394 850 440 Q895 470 920 500" fill="none" stroke="#c9a879" stroke-width="5" stroke-dasharray="10 17"/>
+<!-- flowers --> <g stroke="#557b4f" stroke-width="5"><path d="M110 628V565 M180 660V592 M1160 644V575 M1205 650V585"/></g><g fill="#f6d168" stroke="#b98049" stroke-width="3"><circle cx="110" cy="554" r="12"/><circle cx="97" cy="565" r="10"/><circle cx="123" cy="565" r="10"/><circle cx="180" cy="581" r="12"/><circle cx="1160" cy="562" r="12"/><circle cx="1205" cy="573" r="12"/></g>
+</g>
+</svg>

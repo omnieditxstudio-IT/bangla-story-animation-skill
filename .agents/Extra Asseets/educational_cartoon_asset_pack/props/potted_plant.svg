@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 340 420" role="img" aria-labelledby="title desc">
+<title id="title">Potted Plant</title><desc id="desc">A leafy indoor plant in a terracotta pot, matching the educational cartoon style.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M164 280 Q125 170 78 137 Q57 231 153 291 M174 278 Q169 149 214 80 Q270 173 190 294 M177 283 Q228 184 292 180 Q287 266 191 306 M161 276 Q85 211 42 224 Q71 296 166 309" fill="#4d9871"/><path d="M168 300V139 M174 293L239 191 M158 296L90 171" fill="none" stroke="#316a50" stroke-width="6"/><path d="M95 287H252L230 405H117Z" fill="#ca684e"/><path d="M90 287H257" stroke="#8f4e42" stroke-width="12"/><path d="M125 319H225" stroke="#e58c69" stroke-width="5" opacity=".7"/></g>
+</svg>

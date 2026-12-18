@@ -1,0 +1,12 @@
+# Build & private renders
+build/
+output/
+
+# Large local TTS model weights (exceeds GitHub 100 MB limit)
+.agents/Extra Asseets/tts/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

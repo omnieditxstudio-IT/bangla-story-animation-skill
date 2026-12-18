@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 360" role="img" aria-labelledby="title desc">
+<title id="title">School Desk</title><desc id="desc">A wooden school desk with a warm brown top, metal legs and a small drawer.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke="#59433d" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="260" cy="337" rx="190" ry="9" fill="#58645a" opacity=".12" stroke="none"/><path d="M52 83H468V142H52Z" fill="#d59a58"/><path d="M64 94H455" stroke="#f1c17d" stroke-width="7"/><path d="M86 142L70 324 M434 142L450 324" fill="none" stroke="#5a4d48" stroke-width="17"/><path d="M178 142V205H343V142" fill="#b97a45"/><path d="M193 163H327V194H193Z" fill="#e5b16c"/><circle cx="260" cy="179" r="5" fill="#59433d"/></g>
+</svg>

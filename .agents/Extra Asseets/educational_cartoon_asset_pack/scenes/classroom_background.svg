@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Classroom Background</title><desc id="desc">A warm educational cartoon classroom with windows, chalkboard, clock, shelves, desk and wood floor.</desc>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffd7b7"/><stop offset=".62" stop-color="#e9a984"/><stop offset="1" stop-color="#d4876a"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#342630"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0bd6d"/><stop offset="1" stop-color="#c77e43"/></linearGradient>
+ <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f4e7"/><stop offset="1" stop-color="#cfc9bb"/></linearGradient>
+ 
+</defs>
+<g stroke-linejoin="round">
+<rect width="1280" height="720" fill="#e8f1ef"/><rect y="520" width="1280" height="200" fill="#bd8050"/><path d="M0 548H1280 M0 628H1280 M0 690H1280" stroke="#995f3e" stroke-width="5" opacity=".45"/>
+<rect x="0" y="0" width="1280" height="42" fill="#d8e6e5"/>
+<!-- window --> <rect x="55" y="80" width="300" height="280" rx="12" fill="#fff3dc" stroke="#59433d" stroke-width="12"/><rect x="70" y="95" width="270" height="250" fill="#9bc9d7"/><path d="M205 95V345 M70 220H340" stroke="#59433d" stroke-width="10"/><path d="M82 307 Q145 245 198 292 Q260 226 328 280 V345 H82Z" fill="#659c74"/><circle cx="278" cy="151" r="34" fill="#f4ca58"/>
+<!-- board --> <rect x="440" y="93" width="550" height="310" rx="15" fill="#315c59" stroke="#59433d" stroke-width="12"/><path d="M500 165H910 M500 230H820 M500 295H870" stroke="#f3ecd6" stroke-width="9" stroke-linecap="round" opacity=".76"/><path d="M525 340 L575 267 L615 340 M685 340 L730 267 L774 340" fill="none" stroke="#e4c16b" stroke-width="9" stroke-linecap="round"/>
+<!-- shelf and books --> <path d="M1015 190H1225V208H1015Z" fill="#95613e" stroke="#59433d" stroke-width="6"/><g stroke="#59433d" stroke-width="4"><rect x="1035" y="105" width="32" height="84" fill="#d96f62"/><rect x="1073" y="86" width="32" height="103" fill="#e2ad4b"/><rect x="1111" y="116" width="30" height="73" fill="#427d93"/><rect x="1147" y="96" width="34" height="93" fill="#4a9975"/><rect x="1187" y="122" width="24" height="67" fill="#b36b55"/></g>
+<!-- clock --> <circle cx="1130" cy="305" r="57" fill="#fff8e8" stroke="#59433d" stroke-width="8"/><circle cx="1130" cy="305" r="4" fill="#59433d"/><path d="M1130 305V265 M1130 305L1160 322" stroke="#59433d" stroke-width="7" stroke-linecap="round"/>
+<!-- desk --> <path d="M130 447H1110V490H130Z" fill="#d69a5b" stroke="#59433d" stroke-width="8"/><path d="M177 490V640 M1060 490V640" stroke="#59433d" stroke-width="16"/><rect x="492" y="417" width="255" height="29" rx="8" fill="#e8c68d" stroke="#59433d" stroke-width="6"/>
+<!-- plant --> <path d="M1165 450 Q1128 387 1165 310 Q1200 373 1175 450 M1171 442 Q1192 357 1240 339 Q1243 413 1180 455 M1158 444 Q1105 398 1110 351 Q1151 375 1165 449" fill="#4e9a72" stroke="#315f4c" stroke-width="6"/><path d="M1130 447H1205L1192 536H1143Z" fill="#ca684f" stroke="#59433d" stroke-width="7"/>
+</g>
+</svg>
