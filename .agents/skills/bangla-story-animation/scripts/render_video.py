@@ -70,6 +70,8 @@ def main():
     ap.add_argument("--audio", help="Voiceover audio path to mux into MP4 (defaults to timeline.audio)")
     ap.add_argument("--sfx", help="Optional JSON list of {file, at, volume} SFX cues from .agents/Extra Asseets/SFX/")
     ap.add_argument("--sfx-dir", default=".agents/Extra Asseets/SFX", help="Directory containing SFX mp3 files")
+    ap.add_argument("--bgm", help="Optional subtle background music bed (auto-ducked underneath voiceover)")
+    ap.add_argument("--bgm-volume", type=float, default=0.16, help="Base BGM volume before voiceover sidechain ducking")
     ap.add_argument("--out", help="Output MP4 file path")
     args = ap.parse_args()
 
@@ -148,10 +150,26 @@ def main():
         ]
 
         sfx_cues = json.loads(Path(args.sfx).read_text(encoding="utf-8-sig")) if args.sfx else []
-        if sfx_cues:
+        bgm_path = Path(args.bgm).resolve() if args.bgm else None
+        if sfx_cues or bgm_path:
             sfx_dir = Path(args.sfx_dir).resolve()
-            filters = ["[1:a]volume=1.0[vo]"]
-            mix_labels = ["[vo]"]
+            next_in = 2
+            filters = []
+            mix_labels = []
+            if bgm_path:
+                if not bgm_path.exists():
+                    raise FileNotFoundError(f"BGM file not found: {bgm_path}")
+                cmd += ["-stream_loop", "-1", "-i", str(bgm_path)]
+                bgm_idx = next_in
+                next_in += 1
+                filters.append("[1:a]asplit=2[vo_main][vo_sc]")
+                filters.append(f"[{bgm_idx}:a]volume={args.bgm_volume:.3f}[bgm_raw]")
+                # Auto-duck BGM cleanly by ~10dB whenever voiceover speaks, smooth 50ms attack / 450ms release
+                filters.append("[bgm_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=6:attack=50:release=450:makeup=1[bgm_duck]")
+                mix_labels += ["[vo_main]", "[bgm_duck]"]
+            else:
+                filters.append("[1:a]volume=1.0[vo_main]")
+                mix_labels.append("[vo_main]")
             for idx, cue in enumerate(sfx_cues):
                 sfx_file = Path(cue["file"])
                 if not sfx_file.is_absolute():
@@ -159,10 +177,12 @@ def main():
                 if not sfx_file.exists():
                     raise FileNotFoundError(f"SFX file not found: {sfx_file}")
                 cmd += ["-i", str(sfx_file)]
+                in_idx = next_in
+                next_in += 1
                 delay_ms = max(0, int(round(float(cue.get("at", 0)) * 1000)))
                 vol = float(cue.get("volume", 0.3))
                 label = f"s{idx}"
-                filters.append(f"[{idx + 2}:a]adelay={delay_ms}|{delay_ms},volume={vol}[{label}]")
+                filters.append(f"[{in_idx}:a]adelay={delay_ms}|{delay_ms},volume={vol}[{label}]")
                 mix_labels.append(f"[{label}]")
             filters.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0[aout]")
             cmd += ["-filter_complex", ";".join(filters), "-map", "0:v", "-map", "[aout]"]

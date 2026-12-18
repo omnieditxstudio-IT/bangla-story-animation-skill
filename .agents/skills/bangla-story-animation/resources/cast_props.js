@@ -43,7 +43,8 @@
     schoolTeacher:  { outfit: 'panjabi', topColor: '#E8E3D8', bottomColor: '#3A424A', hairStyle: 'grey-hair', roundGlasses: true, mustache: true },
     schoolBoy:      { outfit: 'shirt', topColor: '#FAF9F5', bottomColor: '#25384C', hairStyle: 'short', scale: 0.9 },
     schoolGirl:     { outfit: 'kurta-dupatta', topColor: '#4A7FA3', accentColor: '#FAF9F5', hairStyle: 'long', scale: 0.9 },
-    grandmother:    { outfit: 'saree', topColor: '#F3EFE6', accentColor: '#C8553D', hairStyle: 'grey-hair', roundGlasses: true, bangles: true },
+    grandmother:    { outfit: 'saree', topColor: '#F3EFE6', accentColor: '#C8553D', hairStyle: 'grey-bun', roundGlasses: true, bangles: true },
+    motherInLaw:    { outfit: 'saree', topColor: '#8B6F8E', accentColor: '#EBD3A7', hairStyle: 'grey-bun', nosePin: true, bangles: true, skin: '#D4A582' },
     policeOfficer:  { outfit: 'shirt', topColor: '#4A5D73', bottomColor: '#24303D', hairStyle: 'short', mustache: true },
     deliveryRider:  { outfit: 'tshirt', topColor: '#D95338', bottomColor: '#2B323A', hairStyle: 'hardhat' }
   };
@@ -570,6 +571,77 @@
         <line x1="0" y1="0" x2="0" y2="-220" stroke="#5A5E63" stroke-width="6"/>
         <path d="M 3 -216 Q 50 ${(-216 + w1).toFixed(1)} 96 ${(-216 + w2).toFixed(1)} L 96 ${(-158 + w2).toFixed(1)} Q 50 ${(-158 + w1).toFixed(1)} 3 -158 Z" fill="#006A4E"/>
         <circle cx="46" cy="${(-187 + w1 * 0.7).toFixed(1)}" r="15" fill="#F42A41" stroke="none"/>
+      </g>`;
+  };
+
+  /** Static: Brass Bangladeshi Betel-Leaf Box (পানের বাটা) */
+  C.objects.panBata = function (x, y) {
+    return `
+      <g transform="translate(${x}, ${y})" stroke="#2C2623" stroke-width="2" stroke-linejoin="round">
+        <ellipse cx="0" cy="8" rx="34" ry="10" fill="#D9A84E"/>
+        <path d="M -28 8 L -22 -10 L 22 -10 L 28 8 Z" fill="#E8BF68"/>
+        <path d="M -16 -10 Q -8 -24 2 -12 Z" fill="#468042"/>
+        <path d="M 0 -10 Q 12 -24 18 -10 Z" fill="#54944E"/>
+      </g>`;
+  };
+
+  /** Physics-Animated: Traditional Courtyard Broom (শলার ঝাঁটা) */
+  C.objects.broom = function (x, y, t = 0) {
+    const sw = Math.sin(t * 5.2) * 18;
+    return `
+      <g transform="translate(${x}, ${y}) rotate(${(24 + sw * 0.45).toFixed(1)})" stroke="#2C2623" stroke-width="2.2" stroke-linejoin="round">
+        <line x1="0" y1="-90" x2="20" y2="35" stroke="#8C6239" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="10,25 32,22 54,108 -6,104" fill="#C9A25B"/>
+        <line x1="16" y1="36" x2="10" y2="104" stroke="#8C6239" stroke-width="1.6"/>
+        <line x1="22" y1="36" x2="28" y2="106" stroke="#8C6239" stroke-width="1.6"/>
+        <line x1="28" y1="36" x2="42" y2="106" stroke="#8C6239" stroke-width="1.6"/>
+      </g>`;
+  };
+
+  /** Static: Knotted Cloth Bundle (কাপড়ে বাঁধা পুঁটলি) */
+  C.objects.putli = function (x, y, sc = 1) {
+    return `
+      <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${sc})" stroke="#1E242B" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M -10 -22 L -18 -36 L -2 -26 L 14 -38 L 10 -22 Z" fill="#E2DCD0"/>
+        <path d="M -28 8 Q -32 -20 0 -22 Q 32 -20 28 8 Q 22 28 0 28 Q -22 28 -28 8 Z" fill="#EAE4D7"/>
+        <path d="M -12 -18 Q 0 -10 12 -18" fill="none" stroke="#8C4A3E" stroke-width="3.2"/>
+        <path d="M -14 14 Q 0 22 14 14" fill="none" stroke="#B5AD9E" stroke-width="2"/>
+      </g>`;
+  };
+
+  /** Physics-Animated: Midnight Shadow Silhouette with Putli */
+  C.objects.shadowFigure = function (x, y, sc = 0.92, t = 0, walk = 1) {
+    const bob = walk > 0 ? Math.abs(Math.sin(t * 5.2)) * -7 : 0;
+    const leg = walk > 0 ? Math.sin(t * 5.2) * 14 : 0;
+    return `
+      <g transform="translate(${x.toFixed(1)}, ${(y + bob).toFixed(1)}) scale(${sc})" stroke="#070B10" stroke-width="2">
+        <ellipse cx="0" cy="8" rx="72" ry="16" fill="#05090E" opacity="0.55" stroke="none"/>
+        <g transform="translate(-14, -125) rotate(${leg.toFixed(1)})"><rect x="-11" y="0" width="22" height="122" rx="8" fill="#131B26"/></g>
+        <g transform="translate(14, -125) rotate(${(-leg).toFixed(1)})"><rect x="-11" y="0" width="22" height="122" rx="8" fill="#131B26"/></g>
+        <path d="M -46 -268 Q 0 -302 46 -268 L 58 -52 Q 0 -34 -58 -52 Z" fill="#16202C"/>
+        <circle cx="0" cy="-308" r="42" fill="#16202C"/>
+        <path d="M -42 -308 Q -40 -358 0 -356 Q 40 -358 42 -308 L 48 -248 L -48 -248 Z" fill="#1D2A38"/>
+        ${C.objects.putli(52, -162, 0.92)}
+      </g>`;
+  };
+
+  /** Physics-Animated: Shawl-Masked Mystery Figure (মুখ চাদরে ঢাকা মানুষ) */
+  C.objects.cloakedStranger = function (x, y, sc = 0.96, t = 0, opacity = 1) {
+    const breathe = Math.sin(t * 1.8 + 1.1) * 2.2;
+    return `
+      <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${sc})" opacity="${opacity.toFixed(2)}" stroke="#090F17" stroke-width="2.4" stroke-linejoin="round">
+        <ellipse cx="0" cy="8" rx="68" ry="15" fill="#05090E" opacity="0.5" stroke="none"/>
+        <rect x="-26" y="-128" width="20" height="124" rx="8" fill="#161E29"/>
+        <rect x="6" y="-128" width="20" height="124" rx="8" fill="#161E29"/>
+        <g transform="translate(0, ${breathe.toFixed(1)})">
+          <path d="M -50 -266 Q 0 -296 50 -266 L 62 -44 Q 0 -28 -62 -44 Z" fill="#1D2733"/>
+          <path d="M -46 -252 Q 4 -216 54 -248 L 58 -150 Q 0 -122 -52 -152 Z" fill="#263342"/>
+          <circle cx="0" cy="-314" r="44" fill="#222E3B"/>
+          <rect x="-32" y="-324" width="64" height="22" rx="10" fill="#10151C" stroke="none"/>
+          <circle cx="-13" cy="-313" r="3.2" fill="#DCE8F2" stroke="none" opacity="0.75"/>
+          <circle cx="13" cy="-313" r="3.2" fill="#DCE8F2" stroke="none" opacity="0.75"/>
+          <path d="M -43 -304 Q 0 -312 43 -304 L 48 -260 Q 0 -248 -48 -260 Z" fill="#2A3848"/>
+        </g>
       </g>`;
   };
 

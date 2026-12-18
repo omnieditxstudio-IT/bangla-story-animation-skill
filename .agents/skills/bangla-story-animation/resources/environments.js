@@ -71,42 +71,73 @@
 
   // ==================== VILLAGE ENVIRONMENTS ====================
 
-  /** 1. Bangladeshi Village Home & Courtyard (বাড়ির উঠোন) */
+  /** 1. Bangladeshi Village Home & Courtyard (বাড়ির উঠোন — studio-detailed human scale) */
   ENV.villageHome = function (cfg = {}) {
     const w = cfg.w || 1080, h = cfg.h || 1920, t = cfg.t || 0, mood = cfg.mood || 'day';
-    const gY = h * 0.65;
-    const hx = w * 0.16, hw = w * 0.68, hy = gY - 265;
+    const gY = h * 0.67;
+    const hx = w * 0.08, hw = w * 0.84, wallH = 365, roofH = 115, hy = gY - wallH - roofH;
     const clothSway = fx().windSway(t, 0.7, 7, 1.5);
+    const leafSway = fx().windSway(t, 0.4, 4, 1.1);
     const nightLit = mood === 'night' || mood === 'evening';
+    // Corrugated tin roof ridges
+    let ridges = '';
+    for (let i = 1; i <= 9; i++) {
+      const rxTop = hx + 46 + (i / 10) * (hw - 92);
+      const rxBot = hx - 20 + (i / 10) * (hw + 40);
+      ridges += `<line x1="${rxTop.toFixed(1)}" y1="${hy}" x2="${rxBot.toFixed(1)}" y2="${gY - wallH + 12}" stroke="#5D3528" stroke-width="1.6" opacity="0.45"/>`;
+    }
     return `
       <g stroke="#2C2623" stroke-width="2.4" stroke-linejoin="round">
         <rect width="${w}" height="${gY}" fill="${skyFill(mood)}" stroke="none"/>
         ${celestialBody(w, h, mood)}
-        ${fx().driftingClouds(w, h, t, { mood, yMax: h * 0.28 })}
-        ${mood !== 'night' ? fx().flyingBirds(w, h, t, { count: 4, yBase: h * 0.18 }) : ''}
-        <!-- Distant village foliage -->
-        <path d="M 0 ${gY} Q ${w * 0.16} ${gY - 140} ${w * 0.36} ${gY - 82} Q ${w * 0.6} ${gY - 155} ${w * 0.82} ${gY - 88} Q ${w * 0.94} ${gY - 135} ${w} ${gY - 70} L ${w} ${gY} Z" fill="${mood === 'night' ? '#243A34' : '#6A8B62'}" stroke="none"/>
-        <!-- Soil courtyard -->
+        ${fx().driftingClouds(w, h, t, { mood, yMax: h * 0.3 })}
+        ${mood !== 'night' ? fx().flyingBirds(w, h, t, { count: 4, yBase: h * 0.22 }) : ''}
+        <!-- Rich layered village mango/banyan tree skyline framing upper sides -->
+        <path d="M 0 ${gY} Q ${w * 0.16} ${gY - 230} ${w * 0.36} ${gY - 145} Q ${w * 0.6} ${gY - 240} ${w * 0.82} ${gY - 150} Q ${w * 0.94} ${gY - 220} ${w} ${gY - 125} L ${w} ${gY} Z" fill="${mood === 'night' ? '#20332E' : '#5F8258'}" stroke="none"/>
+        <g transform="translate(0, ${h * 0.28}) rotate(${(leafSway * 0.4).toFixed(1)})" fill="${mood === 'night' ? '#1B2D28' : '#4E7548'}" stroke="none">
+          <ellipse cx="32" cy="0" rx="145" ry="72"/><ellipse cx="115" cy="44" rx="95" ry="48"/>
+        </g>
+        <g transform="translate(${w}, ${h * 0.31}) rotate(${(-leafSway * 0.4).toFixed(1)})" fill="${mood === 'night' ? '#1B2D28' : '#4E7548'}" stroke="none">
+          <ellipse cx="-24" cy="0" rx="135" ry="66"/><ellipse cx="-102" cy="42" rx="88" ry="44"/>
+        </g>
+        <!-- Warm earthen courtyard with subtle horizon shadow -->
         <rect x="0" y="${gY}" width="${w}" height="${h - gY}" fill="${mood === 'night' ? '#363C38' : '#CDB592'}" stroke="none"/>
-        ${palmTree(w * 0.11, gY + 12, 310, t, 0.2, 0.95)}
-        ${palmTree(w * 0.89, gY + 18, 285, t, 1.8, 0.9)}
-        <!-- Tin-shed village house (static architecture) -->
-        <rect x="${hx + 22}" y="${hy + 74}" width="${hw - 44}" height="${gY - (hy + 74)}" fill="${mood === 'night' ? '#4F5C63' : '#EAE0CF'}"/>
-        <!-- Verandah plinth -->
-        <rect x="${hx + 6}" y="${gY - 26}" width="${hw - 12}" height="26" rx="3" fill="${mood === 'night' ? '#3B454B' : '#B99874'}"/>
-        <!-- Corrugated tin roof -->
-        <polygon points="${hx - 20},${hy + 82} ${hx + 40},${hy} ${hx + hw - 40},${hy} ${hx + hw + 20},${hy + 82}" fill="${mood === 'night' ? '#364652' : '#8D5845'}"/>
-        <!-- Wooden door & glowing window -->
-        <rect x="${w * 0.44}" y="${gY - 152}" width="92" height="126" rx="3" fill="#6E4B34"/>
-        <rect x="${hx + 64}" y="${gY - 142}" width="84" height="84" rx="3" fill="${nightLit ? '#FFE299' : '#B4D6E4'}"/>
-        <line x1="${hx + 106}" y1="${gY - 142}" x2="${hx + 106}" y2="${gY - 58}"/><line x1="${hx + 64}" y1="${gY - 100}" x2="${hx + 148}" y2="${gY - 100}"/>
-        <rect x="${hx + hw - 148}" y="${gY - 142}" width="84" height="84" rx="3" fill="${nightLit ? '#FFE299' : '#B4D6E4'}"/>
-        <line x1="${hx + hw - 106}" y1="${gY - 142}" x2="${hx + hw - 106}" y2="${gY - 58}"/><line x1="${hx + hw - 148}" y1="${gY - 100}" x2="${hx + hw - 64}" y2="${gY - 100}"/>
+        <rect x="0" y="${gY}" width="${w}" height="24" fill="#9E8462" opacity="0.28" stroke="none"/>
+        ${palmTree(w * 0.08, gY + 12, 560, t, 0.2, 1.12)}
+        ${palmTree(w * 0.92, gY + 18, 535, t, 1.8, 1.08)}
+        <!-- Tin-shed village house (real human scale: wall 365px, door 245px) -->
+        <rect x="${hx + 22}" y="${gY - wallH}" width="${hw - 44}" height="${wallH}" fill="${mood === 'night' ? '#4F5C63' : '#EAE0CF'}"/>
+        <rect x="${hx + 22}" y="${gY - wallH}" width="${hw - 44}" height="32" fill="#2A2016" opacity="0.12" stroke="none"/>
+        <!-- Brick verandah plinth + front steps -->
+        <rect x="${hx + 4}" y="${gY - 36}" width="${hw - 8}" height="36" rx="3" fill="${mood === 'night' ? '#3B454B' : '#B99874'}"/>
+        <rect x="${w * 0.42}" y="${gY - 14}" width="166" height="18" rx="2" fill="#A6825E"/>
+        <rect x="${w * 0.405}" y="${gY + 4}" width="198" height="16" rx="2" fill="#967350"/>
+        <!-- Wooden verandah pillars -->
+        <rect x="${hx + 34}" y="${gY - wallH + 12}" width="16" height="${wallH - 48}" fill="#7D583E"/>
+        <rect x="${hx + hw - 50}" y="${gY - wallH + 12}" width="16" height="${wallH - 48}" fill="#7D583E"/>
+        <!-- Corrugated tin roof with ridges -->
+        <polygon points="${hx - 24},${gY - wallH + 12} ${hx + 46},${hy} ${hx + hw - 46},${hy} ${hx + hw + 24},${gY - wallH + 12}" fill="${mood === 'night' ? '#364652' : '#8D5845'}"/>
+        ${ridges}
+        <!-- Tall wooden door & shuttered grilled windows -->
+        <rect x="${w * 0.43}" y="${gY - 275}" width="144" height="239" rx="4" fill="#6E4B34"/>
+        <rect x="${w * 0.43 + 14}" y="${gY - 255}" width="116" height="92" rx="3" fill="#5D3E29" stroke-width="1.8"/>
+        <circle cx="${w * 0.43 + 122}" cy="${gY - 145}" r="5" fill="#E6B84C"/>
+        <rect x="${hx + 72}" y="${gY - 265}" width="126" height="126" rx="4" fill="${nightLit ? '#FFE299' : '#B4D6E4'}"/>
+        <rect x="${hx + 56}" y="${gY - 267}" width="16" height="130" rx="2" fill="#6A8C6E"/>
+        <rect x="${hx + 198}" y="${gY - 267}" width="16" height="130" rx="2" fill="#6A8C6E"/>
+        <line x1="${hx + 135}" y1="${gY - 265}" x2="${hx + 135}" y2="${gY - 139}"/><line x1="${hx + 72}" y1="${gY - 202}" x2="${hx + 198}" y2="${gY - 202}"/>
+        <rect x="${hx + hw - 198}" y="${gY - 265}" width="126" height="126" rx="4" fill="${nightLit ? '#FFE299' : '#B4D6E4'}"/>
+        <rect x="${hx + hw - 214}" y="${gY - 267}" width="16" height="130" rx="2" fill="#6A8C6E"/>
+        <rect x="${hx + hw - 72}" y="${gY - 267}" width="16" height="130" rx="2" fill="#6A8C6E"/>
+        <line x1="${hx + hw - 135}" y1="${gY - 265}" x2="${hx + hw - 135}" y2="${gY - 139}"/><line x1="${hx + hw - 198}" y1="${gY - 202}" x2="${hx + hw - 72}" y2="${gY - 202}"/>
+        <!-- Clay water pitcher (মাটির কলসি) beside verandah -->
+        <ellipse cx="${hx + 94}" cy="${gY - 56}" rx="20" ry="22" fill="#B85C3E"/>
+        <rect x="${hx + 84}" y="${gY - 82}" width="20" height="10" rx="3" fill="#A04B30"/>
         <!-- Gentle swaying clothesline on left -->
-        <path d="M 10 ${gY - 95} Q ${hx * 0.5} ${gY - 78} ${hx + 22} ${gY - 95}" fill="none" stroke-width="2"/>
-        <path d="M ${hx * 0.35} ${gY - 84} L ${hx * 0.35 + 42} ${gY - 84} L ${hx * 0.35 + 42 + clothSway} ${gY - 36} L ${hx * 0.35 + clothSway} ${gY - 36} Z" fill="#D46A52"/>
-        ${bananaPlant(w * 0.84, gY + 26, t, 2.4, 0.9)}
-        ${mood === 'night' ? fx().fireflies(w, h, t, { yMin: gY - 120, yMax: gY + 90 }) : ''}
+        <path d="M 6 ${gY - 140} Q ${hx * 0.5} ${gY - 122} ${hx + 22} ${gY - 140}" fill="none" stroke-width="2"/>
+        <path d="M ${hx * 0.25} ${gY - 130} L ${hx * 0.25 + 48} ${gY - 130} L ${hx * 0.25 + 48 + clothSway} ${gY - 76} L ${hx * 0.25 + clothSway} ${gY - 76} Z" fill="#D46A52"/>
+        ${bananaPlant(w * 0.89, gY + 24, t, 2.4, 1.15)}
+        ${mood === 'night' ? fx().fireflies(w, h, t, { yMin: gY - 140, yMax: gY + 90 }) : ''}
       </g>`;
   };
 
@@ -802,6 +833,213 @@
         <rect x="0" y="${floorY}" width="${w}" height="14" fill="#E6B84C"/>
         <rect x="${w * 0.72}" y="${floorY - 110}" width="110" height="115" rx="6" fill="#5D3E29"/>
         ${fx().flowerPetals ? fx().flowerPetals(w, h, t, { count: 16, confetti: true }) : ''}
+      </g>`;
+  };
+
+  /** 24. Authentic Bangladeshi Village Shamiyana Wedding Courtyard (rich draped tent, lights, polao aroma & real human scale) */
+  ENV.villageWeddingCourtyard = function (cfg = {}) {
+    const w = cfg.w || 1080, h = cfg.h || 1920, t = cfg.t || 0, mood = cfg.mood || 'evening';
+    const gY = h * 0.67;
+    const night = mood === 'night';
+    const sway = fx().windSway(t, 0.35, 5.5, 1.25);
+    const canopyY = h * 0.16;
+    const wallH = 380, roofH = 110;
+    const steam = Math.sin(t * 2.8) * 6;
+    // Striped red-cream Bangladeshi shamiyana valance + perspective ceiling cloth
+    let stripes = '';
+    const nStripes = 12;
+    const sw = w / nStripes;
+    for (let i = 0; i < nStripes; i++) {
+      const col = i % 2 === 0 ? '#A62B2B' : '#F4E5C8';
+      stripes += `<path d="M ${(i * sw).toFixed(1)} ${canopyY} L ${((i + 1) * sw).toFixed(1)} ${canopyY} L ${((i + 1) * sw).toFixed(1)} ${canopyY + 46} Q ${((i + 0.5) * sw).toFixed(1)} ${canopyY + 68} ${(i * sw).toFixed(1)} ${canopyY + 46} Z" fill="${col}"/>`;
+    }
+    let garlands = '';
+    for (let i = 0; i < 6; i++) {
+      const gx = w * 0.12 + i * (w * 0.152);
+      const len = 105 + (i % 2) * 42;
+      garlands += `<g transform="translate(${gx.toFixed(1)}, ${canopyY + 52}) rotate(${(sway * (0.65 + (i % 2) * 0.25)).toFixed(1)})">`;
+      for (let d = 0; d < len; d += 20) {
+        garlands += `<circle cx="0" cy="${d}" r="8.5" fill="${d % 40 === 0 ? '#F29F24' : '#FFD147'}" stroke="#7D4116" stroke-width="1.4"/>`;
+      }
+      garlands += '</g>';
+    }
+    // Warm hanging shamiyana lantern bulbs across mid-sky so upper area feels cozy & festive (not empty!)
+    let midBulbs = '';
+    for (let i = 0; i < 3; i++) {
+      const bx = w * (0.24 + i * 0.26);
+      const by = canopyY + 175 + (i === 1 ? 35 : 0);
+      const swB = fx().windSway(t, i * 0.9, 5, 1.3);
+      midBulbs += `
+        <g transform="translate(${bx}, ${canopyY + 48}) rotate(${swB.toFixed(1)})">
+          <line x1="0" y1="0" x2="0" y2="${by - canopyY - 48}" stroke="#3B2A22" stroke-width="2.2"/>
+          <circle cx="0" cy="${by - canopyY - 38}" r="36" fill="#FFE28A" opacity="${night ? '0.32' : '0.18'}" stroke="none" filter="url(#softGlow)"/>
+          <ellipse cx="0" cy="${by - canopyY - 40}" rx="12" ry="15" fill="#FFF2B8" stroke="#8C5A2B" stroke-width="1.8"/>
+        </g>`;
+    }
+    return `
+      <g stroke="#2C2623" stroke-width="2.2" stroke-linejoin="round">
+        <!-- Warm evening/night village sky -->
+        <rect width="${w}" height="${gY}" fill="${skyFill(mood)}" stroke="none"/>
+        ${celestialBody(w, h, mood)}
+        ${fx().driftingClouds(w, h, t, { mood, count: 4, yMax: h * 0.34 })}
+        <!-- Distant village tree line & tall swaying coconut palms -->
+        <path d="M 0 ${gY} Q ${w * 0.2} ${gY - 210} ${w * 0.48} ${gY - 135} Q ${w * 0.76} ${gY - 220} ${w} ${gY - 125} L ${w} ${gY} Z" fill="${night ? '#1B2D28' : '#4E6B4B'}" stroke="none"/>
+        ${palmTree(w * 0.06, gY + 12, 560, t, 0.3, 1.1)}
+        ${palmTree(w * 0.94, gY + 14, 540, t, 1.7, 1.08)}
+        <!-- Real-scale village house facade (wall 380px tall) -->
+        <rect x="${w * 0.09}" y="${gY - wallH}" width="${w * 0.82}" height="${wallH}" fill="${night ? '#3C464D' : '#D9CBB5'}"/>
+        <polygon points="${w * 0.06},${gY - wallH + 12} ${w * 0.13},${gY - wallH - roofH} ${w * 0.87},${gY - wallH - roofH} ${w * 0.94},${gY - wallH + 12}" fill="${night ? '#2E3B45' : '#7D4E3D'}"/>
+        <rect x="${w * 0.16}" y="${gY - 285}" width="118" height="118" rx="4" fill="#FFE094" filter="url(#softGlow)"/>
+        <line x1="${w * 0.16 + 59}" y1="${gY - 285}" x2="${w * 0.16 + 59}" y2="${gY - 167}"/><line x1="${w * 0.16}" y1="${gY - 226}" x2="${w * 0.16 + 118}" y2="${gY - 226}"/>
+        <rect x="${w * 0.84 - 118}" y="${gY - 285}" width="118" height="118" rx="4" fill="#FFE094" filter="url(#softGlow)"/>
+        <line x1="${w * 0.84 - 59}" y1="${gY - 285}" x2="${w * 0.84 - 59}" y2="${gY - 167}"/><line x1="${w * 0.84 - 118}" y1="${gY - 226}" x2="${w * 0.84}" y2="${gY - 226}"/>
+        <!-- Courtyard earth + red wedding carpet with gold trim -->
+        <rect x="0" y="${gY}" width="${w}" height="${h - gY}" fill="${night ? '#2D2A26' : '#BFA582'}" stroke="none"/>
+        <polygon points="${w * 0.1},${gY + 12} ${w * 0.9},${gY + 12} ${w * 1.02},${h} ${-w * 0.02},${h}" fill="#8F2828" opacity="0.94" stroke="#E6B84C" stroke-width="3.5"/>
+        <!-- Draped red shamiyana side curtains tied to bamboo poles -->
+        <rect x="${w * 0.03}" y="${canopyY}" width="18" height="${gY - canopyY + 65}" fill="#7D5A3E"/>
+        <path d="M 0 ${canopyY + 46} L 118 ${canopyY + 46} Q 52 ${gY * 0.56} 76 ${gY + 40} L 0 ${gY + 40} Z" fill="#8C2323" opacity="0.88"/>
+        <rect x="${w * 0.97 - 18}" y="${canopyY}" width="18" height="${gY - canopyY + 65}" fill="#7D5A3E"/>
+        <path d="M ${w} ${canopyY + 46} L ${w - 118} ${canopyY + 46} Q ${w - 52} ${gY * 0.56} ${w - 76} ${gY + 40} L ${w} ${gY + 40} Z" fill="#8C2323" opacity="0.88"/>
+        <!-- Optional steaming wedding polao side platter (for opening establishing shot!) -->
+        ${cfg.polao ? `
+          <g transform="translate(${w * 0.84}, ${gY + 38})">
+            <rect x="-56" y="0" width="112" height="54" rx="4" fill="#F2E4CC"/>
+            <ellipse cx="0" cy="-4" rx="44" ry="12" fill="#D9B05B"/>
+            <path d="M -14 -16 Q ${(-20 + steam).toFixed(1)} -40 ${(-10 - steam).toFixed(1)} -62" fill="none" stroke="#FFF" stroke-width="2.6" opacity="0.65" stroke-linecap="round"/>
+            <path d="M 12 -16 Q ${(18 - steam).toFixed(1)} -42 ${(8 + steam).toFixed(1)} -66" fill="none" stroke="#FFF" stroke-width="2.4" opacity="0.58" stroke-linecap="round"/>
+          </g>` : ''}
+        <!-- Human-scaled wedding stage sofa with floral top arch -->
+        ${cfg.sofa !== false ? `
+          <path d="M ${w * 0.25} ${gY - 168} Q ${w * 0.5} ${gY - 235} ${w * 0.75} ${gY - 168}" fill="none" stroke="#F2A83B" stroke-width="14" stroke-dasharray="1 18" stroke-linecap="round"/>
+          <rect x="${w * 0.25}" y="${gY - 168}" width="${w * 0.5}" height="172" rx="28" fill="#9E2A2B" stroke="#E6B84C" stroke-width="5"/>
+          <rect x="${w * 0.23}" y="${gY - 94}" width="44" height="100" rx="14" fill="#822021" stroke="#E6B84C" stroke-width="3"/>
+          <rect x="${w * 0.77 - 44}" y="${gY - 94}" width="44" height="100" rx="14" fill="#822021" stroke="#E6B84C" stroke-width="3"/>
+          <rect x="${w * 0.28}" y="${gY - 62}" width="${w * 0.44}" height="52" rx="14" fill="#E6B84C"/>` : ''}
+        <!-- Shamiyana overhead cloth, garlands, hanging bulbs & fairy lights -->
+        <rect x="0" y="0" width="${w}" height="${canopyY}" fill="#7A1F24" stroke="none"/>
+        ${stripes}
+        ${midBulbs}
+        ${garlands}
+        ${fx().fairyLights(0, canopyY + 42, w, canopyY + 42, t, { sag: 52, bulbs: 15 })}
+        ${fx().fairyLights(w * 0.09, gY - wallH + 14, w * 0.91, gY - wallH + 14, t + 1.2, { sag: 28, bulbs: 13 })}
+        ${night ? fx().fireflies(w, h, t, { count: 10, yMin: gY - 140, yMax: gY + 60 }) : ''}
+      </g>`;
+  };
+
+  /** 25. Two-Story Ancestral Paka Dalan Mansion (পাকা দালান ও বড় উঠান) */
+  ENV.pakaDalan = function (cfg = {}) {
+    const w = cfg.w || 1080, h = cfg.h || 1350, t = cfg.t || 0, mood = cfg.mood || 'morning';
+    const gY = Math.round(h * 0.681);
+    const night = mood === 'night', dawn = mood === 'dawn';
+    const sky = night ? 'url(#ep2NightSky)' : (dawn ? 'url(#ep2DawnSky)' : 'url(#ep2MorningSky)');
+    const wallCol = night ? '#273545' : (dawn ? '#9C8E89' : '#EFE3CE');
+    const wallShade = night ? '#1C2735' : (dawn ? '#7D706D' : '#D9C8AE');
+    const trimCol = night ? '#364759' : (dawn ? '#B59B8C' : '#C96D4F');
+    const roofCol = night ? '#1E2A36' : (dawn ? '#6E5A58' : '#A6523C');
+    const sway = fx().windSway(t, 0.5, 4.5, 1.05);
+    let stars = '', stones = '', balusters = '';
+    if (night || dawn) {
+      const starOp = night ? 0.85 : 0.35;
+      for (let i = 0; i < 24; i++) {
+        const sx = (fx().hash ? fx().hash(i + 17) : ((i * 73) % 100) / 100) * w;
+        const sy = (fx().hash ? fx().hash(i + 53) : ((i * 37) % 100) / 100) * 280;
+        stars += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${i % 4 === 0 ? 2.6 : 1.5}" fill="#FFF7D6" opacity="${(starOp * (0.65 + 0.35 * Math.sin(t * 2 + i))).toFixed(2)}"/>`;
+      }
+    }
+    for (let i = 1; i <= 6; i++) {
+      const tx = 60 + (w - 120) * (i / 7), bx = -140 + (w + 280) * (i / 7);
+      stones += `<line x1="${tx.toFixed(1)}" y1="${gY}" x2="${bx.toFixed(1)}" y2="${h}" stroke="${night ? '#283B4E' : '#AA9578'}" stroke-width="1.6" opacity="0.48"/>`;
+    }
+    for (let j = 1; j <= 5; j++) {
+      const py = gY + (h - gY) * Math.pow(j / 6, 1.25);
+      stones += `<line x1="0" y1="${py.toFixed(1)}" x2="${w}" y2="${py.toFixed(1)}" stroke="${night ? '#283B4E' : '#AA9578'}" stroke-width="1.5" opacity="0.42"/>`;
+    }
+    for (let x = 108; x <= 972; x += 28) balusters += `<rect x="${x}" y="266" width="8" height="36" rx="2" fill="${wallCol}"/>`;
+    return `
+      <g stroke="#221D1A" stroke-width="2.2" stroke-linejoin="round">
+        <rect width="${w}" height="${gY}" fill="${sky}" stroke="none"/>
+        ${stars}
+        ${night ? `<circle cx="865" cy="140" r="46" fill="#F6F2DA" stroke="none" filter="url(#softGlow)"/><circle cx="865" cy="140" r="88" fill="#B8D8F5" opacity="0.16" stroke="none"/>`
+                : `<circle cx="850" cy="${dawn ? 320 : 155}" r="48" fill="${dawn ? '#F2A96B' : '#FFF4C4'}" opacity="0.9" stroke="none" filter="url(#softGlow)"/>`}
+        ${fx().driftingClouds(w, h, t, { mood: night ? 'night' : (dawn ? 'evening' : 'day'), count: 4, yMax: 240 })}
+        ${!night ? fx().flyingBirds(w, h, t, { count: 4, yBase: 175 }) : ''}
+        <g fill="${night ? '#112224' : (dawn ? '#374B45' : '#4C744A')}" stroke="none">
+          <ellipse cx="70" cy="430" rx="140" ry="110"/><ellipse cx="140" cy="360" rx="95" ry="75"/>
+          <ellipse cx="1015" cy="440" rx="145" ry="115"/><ellipse cx="940" cy="370" rx="90" ry="72"/>
+        </g>
+        <g transform="translate(55, 290) rotate(${(sway * 0.4).toFixed(1)})" fill="${night ? '#0D1C1E' : (dawn ? '#2E403B' : '#3E653D')}" stroke="none"><ellipse cx="0" cy="0" rx="115" ry="62"/></g>
+        <g transform="translate(1030, 300) rotate(${(-sway * 0.4).toFixed(1)})" fill="${night ? '#0D1C1E' : (dawn ? '#2E403B' : '#3E653D')}" stroke="none"><ellipse cx="0" cy="0" rx="118" ry="64"/></g>
+        <rect x="0" y="740" width="${w}" height="180" fill="${night ? '#1F2B36' : '#C9AE8E'}"/><rect x="0" y="732" width="${w}" height="14" fill="${trimCol}"/>
+        <rect x="92" y="254" width="896" height="14" rx="3" fill="${roofCol}"/>${balusters}
+        <rect x="86" y="302" width="908" height="22" rx="3" fill="${trimCol}"/>
+        <rect x="96" y="324" width="888" height="220" fill="${wallCol}"/>
+        <rect x="96" y="324" width="888" height="16" fill="#000" opacity="0.1" stroke="none"/>
+        ${[210, 488, 766].map((wx, idx) => {
+          const lit = (night && cfg.mimWindowLit && idx === 2) || (dawn && idx === 0);
+          const winFill = lit ? '#FFE299' : (night ? '#131F2B' : '#6D8D9E');
+          return `<path d="M ${wx} 484 L ${wx} 396 Q ${wx + 52} 348 ${wx + 104} 396 L ${wx + 104} 484 Z" fill="${winFill}" ${lit ? 'filter="url(#softGlow)"' : ''}/>
+                  <rect x="${wx - 14}" y="394" width="14" height="90" fill="${night ? '#223638' : '#527962'}"/>
+                  <rect x="${wx + 104}" y="394" width="14" height="90" fill="${night ? '#223638' : '#527962'}"/>
+                  <line x1="${wx + 52}" y1="364" x2="${wx + 52}" y2="484"/><line x1="${wx}" y1="428" x2="${wx + 104}" y2="428"/>
+                  <rect x="${wx - 10}" y="484" width="124" height="12" rx="2" fill="${trimCol}"/>`;
+        }).join('')}
+        <rect x="80" y="540" width="920" height="24" rx="4" fill="${trimCol}"/>
+        <rect x="96" y="564" width="888" height="328" fill="${wallShade}"/>
+        <path d="M 454 892 L 454 676 Q 540 612 626 676 L 626 892 Z" fill="${cfg.doorOpen ? '#1A1614' : (night ? '#2E231D' : '#6B442A')}"/>
+        ${cfg.doorOpen ? `<polygon points="458,892 458,684 530,684 510,892" fill="#3B291E"/>`
+                       : `<line x1="540" y1="644" x2="540" y2="892" stroke-width="3"/><rect x="468" y="700" width="58" height="74" rx="3" fill="#593721" stroke-width="1.6"/><rect x="554" y="700" width="58" height="74" rx="3" fill="#593721" stroke-width="1.6"/><circle cx="526" cy="792" r="5" fill="#E6B84C"/><circle cx="554" cy="792" r="5" fill="#E6B84C"/>`}
+        ${[184, 772].map((wx) => `<rect x="${wx}" y="660" width="124" height="140" rx="4" fill="${night ? '#162430' : (dawn ? '#FFD98A' : '#9EC2D1')}"/><rect x="${wx - 14}" y="658" width="14" height="144" fill="${night ? '#223638' : '#4E755E'}"/><rect x="${wx + 124}" y="658" width="14" height="144" fill="${night ? '#223638' : '#4E755E'}"/><line x1="${wx + 62}" y1="660" x2="${wx + 62}" y2="800"/><line x1="${wx}" y1="730" x2="${wx + 124}" y2="730"/>`).join('')}
+        <path d="M 122 576 L 958 576 L 958 630 Q 832 586 706 630 Q 540 584 374 630 Q 248 586 122 630 Z" fill="${wallCol}"/>
+        ${[112, 358, 694, 940].map((px) => `<rect x="${px}" y="576" width="28" height="316" fill="${wallCol}"/><rect x="${px - 5}" y="572" width="38" height="14" rx="2" fill="${trimCol}"/><rect x="${px - 5}" y="878" width="38" height="14" rx="2" fill="${trimCol}"/>`).join('')}
+        ${(dawn || (night && !cfg.lightsOut)) ? `<line x1="540" y1="576" x2="540" y2="622" stroke="#222" stroke-width="2"/><circle cx="540" cy="634" r="68" fill="url(#lampHalo)" stroke="none"/><circle cx="540" cy="632" r="10" fill="#FFF3C4" stroke="#B08438" stroke-width="1.6"/>` : ''}
+        <rect x="86" y="892" width="908" height="32" rx="3" fill="${night ? '#2A2226' : '#9E4B3B'}"/>
+        <rect x="0" y="${gY + 4}" width="${w}" height="${h - gY - 4}" fill="${night ? 'url(#courtyardNightStone)' : 'url(#courtyardStone)'}" stroke="none"/>
+        <rect x="0" y="${gY + 4}" width="${w}" height="28" fill="#000" opacity="${night ? '0.32' : '0.12'}" stroke="none"/>
+        ${stones}
+        <rect x="438" y="914" width="204" height="16" rx="2" fill="${night ? '#332C30' : '#B86250'}"/>
+        <rect x="418" y="930" width="244" height="16" rx="2" fill="${night ? '#2A2428' : '#A65443'}"/>
+        ${[370, 710].map((px) => `<polygon points="${px - 22},946 ${px + 22},946 ${px + 16},906 ${px - 16},906" fill="${night ? '#4D2B24' : '#B8543B'}"/><ellipse cx="${px}" cy="892" rx="28" ry="18" fill="${night ? '#183326' : '#4E7D4A'}"/><circle cx="${px - 10}" cy="886" r="5" fill="${night ? '#592A38' : '#D9536F'}" stroke="none"/><circle cx="${px + 10}" cy="884" r="5" fill="${night ? '#592A38' : '#E86882'}" stroke="none"/>`).join('')}
+        ${cfg.armchair ? `<g transform="translate(260, 916)"><rect x="-56" y="-118" width="112" height="92" rx="10" fill="#5D3A24"/><rect x="-46" y="-108" width="92" height="72" rx="6" fill="#734A30"/><rect x="-66" y="-44" width="18" height="58" rx="6" fill="#4B2E1C"/><rect x="48" y="-44" width="18" height="58" rx="6" fill="#4B2E1C"/><rect x="-56" y="-32" width="112" height="22" rx="6" fill="#8C5D3E"/><rect x="-52" y="-10" width="14" height="44" fill="#4B2E1C"/><rect x="38" y="-10" width="14" height="44" fill="#4B2E1C"/></g>` : ''}
+        ${night ? `<polygon points="620,254 1080,254 1080,${h} 180,${h}" fill="url(#moonBeam)" opacity="0.55" stroke="none"/>` : ''}
+      </g>`;
+  };
+
+  /** 26. Moonlit Pond & Bamboo Grove with Animated Parting Clouds (চাঁদনী পুকুরপাড় ও বাঁশঝাড়) */
+  ENV.moonlitPondBamboo = function (cfg = {}) {
+    const w = cfg.w || 1080, h = cfg.h || 1350, t = cfg.t || 0;
+    const part = Math.max(0, Math.min(1, cfg.cloudPart ?? 1));
+    const pondY = 675, bankY = 935;
+    const cloudLeftX = 660 + (290 - 660) * part, cloudRightX = 790 + (1080 - 790) * part;
+    let stars = '';
+    for (let i = 0; i < 28; i++) {
+      const sx = (fx().hash ? fx().hash(i + 201) : ((i * 61) % 100) / 100) * w;
+      const sy = (fx().hash ? fx().hash(i + 251) : ((i * 41) % 100) / 100) * 440;
+      stars += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${i % 5 === 0 ? 2.4 : 1.4}" fill="#FFF7D6" opacity="${(0.55 + 0.4 * Math.sin(t * 2.2 + i)).toFixed(2)}"/>`;
+    }
+    return `
+      <g stroke="#0C141E" stroke-width="2.2" stroke-linejoin="round">
+        <rect width="${w}" height="${pondY}" fill="url(#ep2NightSky)" stroke="none"/>${stars}
+        <circle cx="720" cy="210" r="128" fill="#B8D8F5" opacity="${(0.1 + part * 0.2).toFixed(2)}" stroke="none"/>
+        <circle cx="720" cy="210" r="58" fill="#F8F5DF" stroke="none" filter="url(#softGlow)"/>
+        <circle cx="704" cy="196" r="11" fill="#E3DEC2" opacity="0.55" stroke="none"/>
+        <circle cx="742" cy="222" r="14" fill="#E3DEC2" opacity="0.45" stroke="none"/>
+        <g fill="#192A3D" opacity="${(0.92 - part * 0.25).toFixed(2)}" stroke="none">
+          <g transform="translate(${cloudLeftX.toFixed(1)}, 215)"><ellipse cx="0" cy="0" rx="155" ry="44"/><ellipse cx="-78" cy="12" rx="95" ry="34"/><ellipse cx="75" cy="-12" rx="85" ry="34"/></g>
+          <g transform="translate(${cloudRightX.toFixed(1)}, 225)"><ellipse cx="0" cy="0" rx="145" ry="42"/><ellipse cx="-65" cy="-14" rx="82" ry="32"/><ellipse cx="78" cy="10" rx="94" ry="34"/></g>
+        </g>
+        <path d="M 0 ${pondY} Q 150 530 330 605 Q 540 500 760 595 Q 920 530 ${w} 600 L ${w} ${pondY} Z" fill="#0E1D26" stroke="none"/>
+        <rect x="0" y="${pondY}" width="${w}" height="${bankY - pondY + 45}" fill="url(#pondNightWater)" stroke="none"/>
+        <g opacity="${(0.18 + part * 0.45).toFixed(2)}" stroke="#E6F4FF" stroke-linecap="round">
+          ${[0, 1, 2, 3, 4, 5].map((i) => {
+            const ry = pondY + 26 + i * 38, rw = 54 + i * 16 + Math.sin(t * 2.4 + i) * 14;
+            return `<line x1="${(720 - rw).toFixed(1)}" y1="${ry}" x2="${(720 + rw).toFixed(1)}" y2="${ry}" stroke-width="${3.2 - i * 0.2}"/>`;
+          }).join('')}
+        </g>
+        ${fx().waterRipples ? fx().waterRipples(w, pondY + 18, bankY - 12, t, 8) : ''}
+        <path d="M 0 ${bankY} Q 290 ${bankY - 34} 590 ${bankY + 10} Q 840 ${bankY + 26} ${w} ${bankY - 14} L ${w} ${h} L 0 ${h} Z" fill="#18242B"/>
+        <path d="M 0 ${bankY + 34} Q 340 ${bankY + 12} 690 ${bankY + 42} Q 910 ${bankY + 52} ${w} ${bankY + 28} L ${w} ${h} L 0 ${h} Z" fill="#121C22" stroke="none"/>
+        ${cfg.showBeam !== false && part > 0.08 ? `<polygon points="695,210 755,210 810,1240 430,1240" fill="url(#moonBeam)" opacity="${(part * 0.92).toFixed(2)}" stroke="none"/>` : ''}
       </g>`;
   };
 

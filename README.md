@@ -26,11 +26,12 @@
 ## Why This Exists
 AI videos usually look robotic—static slides, jittery limbs, and Western clip-art. This agent skill brings Bangladeshi cultural warmth, real-world physics, camera zooming, clean beat transitions, and dialogue-only lip-sync to your voiceover in **9:16**, **4:5**, or **16:9**.
 
-## What's Inside
-- **23 Animated Worlds:** Village homes, paddy fields, river ghats, ponds, schools, Dhaka streets, rooftops, kitchens, hospitals, train stations, weddings, Eid nights & more.
-- **27 Tall South Asian Characters & 9 Animals:** Natural adult proportions, authentic outfits (`panjabi`, `saree`, `lungi`, `kurta-dupatta`, `gamcha`), smooth pose interpolation, and dialogue-only RMS lip-sync.
-- **12 Physics Effects + 30 SFX:** Rain with ground splashes, thunderstorm lightning decay, fluttering leaves/petals, fireflies, sunbeams, buoyant boats, camera zoom/dip transitions, and timed FFmpeg audio mixing.
-- **Fast Multi-Core Render:** Deterministic Playwright + FFmpeg pipeline running across parallel CPU workers (`30+ fps` faster than real-time).
+## What's Inside (v2 Cinema Upgrade)
+- **26 Animated Worlds:** Village homes, two-story *Paka Dalan* mansions, shamiyana wedding courtyards, moonlit pond & bamboo groves with parting clouds, paddy fields, river ghats, schools, Dhaka streets, rooftops, kitchens, hospitals, train stations, Eid nights & more.
+- **28 South Asian Characters, 3/4 Profiles & Cinema Portraits:** Natural adult proportions, 3/4 turned conversation views, 4-shape phonetic dialogue-only lip-sync, GPU scene lighting tints + rim highlights (`moonlight`, `lamp`, `dawn`, `pale`), and dedicated `drawPortraitCloseup` bust close-ups.
+- **12 Physics Effects + 33 Foley/SFX + Auto-Ducked BGM:** Rain with splashes, lightning decay, fluttering leaves/petals, fireflies, sunbeams, buoyant boats, realistic dramatic foley (`door_creak`, `leaf_crunch`, `phone_ring`), and FFmpeg sidechain-ducked `--bgm` mixing.
+- **Automated Pre-Render QA & Fast Multi-Core Render:** `validate_scene.py` catches SVG/JS bugs and builds labeled 4×3 contact sheets before parallel Chromium + FFmpeg workers render at **45–60+ fps**.
+- **Anti-Template Serialized Storytelling:** Clean caption-free cinema mode by default, local Bangla calligraphic/editorial font support, and shared Cast Bibles for evolving multi-part story universes.
 
 ## Quick Start
 1. Drop your Bangla voiceover (`.mp3` / `.wav`) into the workspace.
@@ -38,9 +39,10 @@ AI videos usually look robotic—static slides, jittery limbs, and Western clip-
    ```powershell
    python ".agents/skills/bangla-story-animation/scripts/analyze_audio.py" --audio "voiceover.mp3" --out "build/timeline.json"
    ```
-3. Direct `build/animation.html` using [SKILL.md](.agents/skills/bangla-story-animation/SKILL.md) and [asset-catalog.md](.agents/skills/bangla-story-animation/references/asset-catalog.md), then render:
+3. Direct `build/animation.html` using [SKILL.md](.agents/skills/bangla-story-animation/SKILL.md) and [asset-catalog.md](.agents/skills/bangla-story-animation/references/asset-catalog.md), validate contact sheets, then render:
    ```powershell
-   python ".agents/skills/bangla-story-animation/scripts/render_video.py" --html "build/animation.html" --timeline "build/timeline.json" --audio "voiceover.mp3" --out "output/story.mp4"
+   python ".agents/skills/bangla-story-animation/scripts/validate_scene.py" --html "build/animation.html" --timeline "build/timeline.json" --preset moner-uthon --out-dir "build/qa"
+   python ".agents/skills/bangla-story-animation/scripts/render_video.py" --html "build/animation.html" --timeline "build/timeline.json" --audio "voiceover.mp3" --sfx "build/sfx.json" --bgm "build/bgm.mp3" --preset moner-uthon --out "output/story.mp4"
    ```
 
 *Requirements: Python 3.10+, Playwright (local Chrome/Edge), FFmpeg, and OpenAI Whisper (optional for ASR).*

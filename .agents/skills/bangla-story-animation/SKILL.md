@@ -1,4 +1,4 @@
----
+faster ---
 name: bangla-story-animation
 description: >-
   Direct and render non-robotic, emotionally meaningful 2D vector/SVG Bangla
@@ -27,22 +27,36 @@ Before starting, collect (or infer from the workspace):
 These 5 rules separate meaningful animated stories from robotic AI slideshows:
 
 1. **Bangladeshi cultural specificity**: Stage scenes with authentic details—grilled windows with wooden shutters, wall clocks, Bangla wall calendars (`সোমবার`), festive triangular bunting, teacups, `বাজার সদাই` bills, panjabi/lungi/saree/kurta-dupatta/hijab/tupi, `নগদ` counters, dorm bunk beds—never generic Western clip-art.
-2. **Cinematography, Camera Zooming & Simple Transitions (Never Static Slides)**:
-   - Build 3 depth planes: background room/crowd/sky, midground props/furniture, foreground characters.
-   - Vary shot sizes across emotional beats: wide establishing -> medium two-shot -> dramatic foreground close-up (keeping background listeners visible at smaller scale) -> conceptual motion card.
-   - **Camera Zooming (`BanglaEngine.cameraTransform`)**: Apply subtle, continuous eased motion on every shot—slow push-in (`zoom 1.00 -> 1.06`) during tension or emotional dialogue, gentle pull-out (`1.06 -> 1.00`) for wide reveals, and smooth horizontal pans (`panX`) across wide `16:9` / `4:5` rooms.
-   - **Simple, Clean Transitions (`BanglaEngine.transitionDip`)**: Use tasteful `0.25–0.35s` soft dip-to-parchment (`#E8DFD1`) or dip-to-black (`#141210`) between scene/location changes, crisp hard cuts on dialogue back-and-forth, and smooth `easeOutBack` pop-in for stat/expense cards. Avoid flashy or robotic spin/wipe effects.
-3. **Expressive, glitch-free character acting & Storytelling vs. Dialogue Lip-Sync**:
-   - Always use `BanglaEngine.POSES` (`idle`, `talking`, `pointing`, `accusing`, `phone`, `sad`, `hips`, `crossed`, `working`, `pleading`, `thinking`) and `BanglaEngine.lerpPose(poseA, poseB, alpha)` to smoothly interpolate between poses—never jump raw arm angles on a single frame.
+2. **Cinematic Camera Grammar, Grounded Staging & Visual Consistency (Never Static Slides)**:
+   - **Single Locked World Camera (`BanglaEngine.dollyTo`)**: Always place background, furniture, props, and characters inside **ONE single `<g transform="${E.dollyTo(w, h, fx, fy, zoom, shakeX, shakeY)}">` camera group** so the floor, sofas, and character feet move together as one solid physical space—NEVER scale background and foreground at different rates (which makes characters float or slide off furniture) and NEVER animate character `scale`/`y` mid-shot to fake a zoom or step forward.
+   - **Purposeful, Noticeable Camera Movement (`E.dollyTo`, `E.cameraShake`)**: Avoid invisible `1.00 -> 1.04` creeps. Use real film grammar:
+     - **Face-targeted Dolly-In (`E.dollyTo`)**: Zoom smoothly (`1.06 -> 1.48`) directly onto a character's face/upper torso during emotional dialogue or realizations (`E.dollyTo` auto-clamps to edge-safe bounds so no dark margins appear).
+     - **Camera Pan Between Speakers**: Smoothly pan (`fx` from speaker A to speaker B across `0.6–1.0s`) while zoomed in (`1.25–1.45×`) during tense confrontations.
+     - **Establishing Wide Pull-Out / Sweep** (`1.22 -> 1.00`) when introducing a new location.
+     - **Subtle Impact Micro-Shake (`E.cameraShake`)**: Damped `0.3s` shake on peak dramatic moments.
+   - **Persistent Cast & Visual Consistency (`BanglaEngine.filmGrade`)**:
+     - Keep every character present in a scene persistent across consecutive shots (never make background characters suddenly vanish/pop back in—let the camera zoom/pan frame who is visible!).
+     - Keep characters consistent in outfit, scale, ground `y`, and left/right screen geography (180-degree film rule) across shots within the same scene.
+     - Keep environments architecturally cohesive (e.g., use `villageWeddingCourtyard` over the same village home for village weddings) and apply `BanglaEngine.filmGrade(w, h, mood, tension)` on every shot.
+   - **Clean Transitions (`BanglaEngine.transitionDip`)**: Use `0.25–0.35s` soft dip-to-parchment or dip-to-black only between major scene/time jumps; use crisp cuts or camera pans within a scene.
+3. **Active, Glitch-Free Character Animation, 3/4 Profiles & Storytelling vs. Dialogue Lip-Sync**:
+   - **Never leave characters frozen like cardboard**: Animate real movement every 2–4 seconds—walking into/across frame (`walk: 1` hip-pivoted stride + bob), waist-pivoted leaning/bowing (`bodyLean`, `crouch`), animated sliding tears (`E.animatedTear`), dynamic eye gaze (`gazeX`) tracking the speaker, swaying saree *anchol* (`wind`), and smooth `E.lerpPose` transitions (`idle`, `talking`, `pointing`, `accusing`, `foldHands`, `wipeTear`, `handOut`, `pleading`, `sad`, `hips`, `crossed`, `working`, `thinking`).
+   - **3/4 Profiles, Scene Lighting & Cinema Portrait Close-Ups**: Use `turn: 0.35–0.45` so conversing characters face *each other* in 3/4 view, match scene atmosphere with `lightTint` (`moonlight | lamp | dawn | pale`), `rimLight`, and `shadowDir`, and cut to `E.drawPortraitCloseup(...)` on peak emotional realizations or reveals instead of over-zooming full-body rigs.
    - Set `seated: true` whenever a character sits on a sofa, chair, or bench so legs bend properly instead of floating.
-   - **Storytelling vs. Dialogue Delivery Rule (Mandatory)**: Every voiceover mixes **Storytelling** (narrator) and **Dialogue Delivery** (characters speaking, often with distinct multi-voice audio). Enable lip-sync (`speaking: true` with continuous `rms`) **ONLY during Dialogue Delivery** and **ONLY on the exact character delivering that line**. During **Storytelling**, keep `speaking: false` on all characters (use natural expressions, blinks, breathing, and gestures without mouth movement).
-   - Use smooth blink curves, eyebrow mood shifts (`neutral`, `worried`, `sad`, `angry`, `surprised`, `happy`), and reactive background listeners (`O` mouth, head tilt).
-4. **Narrative visual rhythm (4–7s beats)**:
-   - Change shot, framing, gesture, or visual card every 4–7 seconds on natural sentence/emotional beats.
-   - Whenever the narrator mentions numbers, years (`২ বছর`), money (`৳১২,০০০/মাস`), or comparisons (`বাজার সদাই` vs `bill`), cut to or overlay a clean animated stat/counter/bill card.
-5. **Clean, high-contrast Bangla typography**:
-   - Always render in Chromium with `Hind Siliguri` / `Noto Sans Bengali` (fallback `Nirmala UI`) so Bangla conjuncts (যুক্তবর্ণ) shape flawlessly.
-   - Highlight 1–2 emotional keywords per subtitle in terracotta (`#C8553D`) or use amber (`#D99B26`) word-by-word karaoke highlight in `moner-uthon` mode. Respect Reels/Shorts bottom UI safe zones (`>= 220px` bottom clearance in 9:16).
+   - **Storytelling vs. Dialogue Delivery Rule (Mandatory)**: Every voiceover mixes **Storytelling** (narrator) and **Dialogue Delivery** (characters speaking, often with distinct multi-voice audio). Enable 4-shape phonetic lip-sync (`speaking: true` with continuous `rms`) **ONLY during Dialogue Delivery** and **ONLY on the exact character delivering that line**. During **Storytelling**, keep `speaking: false` on all characters.
+   - Use smooth blink curves, eyebrow mood shifts (`neutral`, `worried`, `sad`, `wistful`, `angry`, `surprised`, `happy`), and reactive background listeners (`O` mouth, head tilt).
+4. **Narrative Visual Rhythm (2–4s Shots) & Tone-Matched SFX**:
+   - Never hold one static framing for 6–8 seconds; cut, pan, or dolly-in on every emotional beat (every 2–4 seconds).
+   - Whenever numbers, years (`২ বছর`), or money (`৳১৫,০০০`) are emphasized, cut to or overlay a clean conceptual motion card.
+   - **Tone-Matched SFX Rule (Mandatory)**: Serious/emotional Bangla stories MUST NOT use meme, cartoon, or game-show SFX (`shock_vine_boom`, `cash_register_cha_ching`, `tada_success`, `ding_idea`, `sad_trombone`, `cartoon_bonk`, `wrong_buzzer`). Use only subtle natural foley/ambience (`birds_chirping`, `footsteps_walk`, soft `heartbeat_tension`, whisper-quiet `whoosh_transition` at `0.10–0.15` volume) or leave the human voiceover completely clean. Reserve comedic SFX strictly for explicitly lighthearted/funny scripts.
+5. **Clean, cinematic visuals & Local Bangla Typography (No Continuous Captions by Default)**:
+   - **No continuous caption/subtitle bar and no top heading pills** unless the user explicitly asks for captions. Let the visual storytelling, acting, and voiceover carry the story cleanly.
+   - **Rare, purposeful on-screen text only where needed**: Check locally installed Bangla fonts first (e.g., `FN Mamun Masud Unicode` for calligraphic theatrical titles, `Li Ador Noirrit` / `Ekushey Lal Sabuj` / `SolaimanLipi` for clean editorial text, falling back to `Hind Siliguri` / `Nirmala UI`). Use text sparingly for diegetic props (phone screen, land deed, shop sign), key numbers/amounts (`৳৫০,০০০`), or cohesive cinema cliffhanger/outro slates.
+   - If the user explicitly requests captions, highlight 1–2 emotional keywords in terracotta (`#C8553D`) or amber (`#D99B26`) and respect bottom safe zones.
+6. **Continuous Visual Evolution & Open-Ended Serialized Universe (Anti-Template Rule)**:
+   - **Always upgrade and evolve visuals across videos**: Never stamp out multiple episodes from one identical room/layout template (protects viewer retention and YouTube/Facebook monetization authenticity). Every new episode or story MUST introduce fresh bespoke environments, custom narrative inserts, varied lighting moods, and distinct visual framing.
+   - **Different stories = different casts & worlds**: Give each standalone story or arc its own distinct character designs, outfits, color palette, and Bangladeshi setting (village, city, ancestral *paka dalan*, riverside, market, etc.).
+   - **Open-ended "Marvel-style" serialized continuity**: For ongoing multi-part series with evolving twists and unplanned future arcs, lock returning characters' exact outfits, hairstyles, and colors in a shared `build/series_cast.json` bible so continuity stays 100% intact across episodes while new characters, new locations, and unexpected plot twists keep expanding the universe. Promote reusable new environments/props back into `environments.js` and `cast_props.js` as the library grows.
 
 ## 5-Step Production Workflow
 
@@ -93,27 +107,28 @@ Rules for `animation.html`:
 - Use the modular asset suite documented in [asset-catalog.md](./references/asset-catalog.md): `BanglaEngine` ([engine.js](./resources/engine.js)), `BanglaFX` ([fx.js](./resources/fx.js) for rain, thunderstorm, leaves, fireflies, clouds, birds, mist, fairy lights), `BanglaEnvs` ([environments.js](./resources/environments.js) for 17 animated village/city/expat/event environments), `BanglaCast` ([cast_props.js](./resources/cast_props.js) for 21 character presets, 5 crowds, 6 animals, and 11 story objects), plus external pack SVGs via `BanglaAssets.extraSvg(...)` ([extra-assets.md](./references/extra-assets.md)).
 - Follow the **Selective Physics Rule**: keep buildings, furniture, and static household objects grounded/solid; animate only elements governed by natural physics (wind-swaying trees/garlands, buoyant boats/ducks, rain/thunderstorm, flutter leaves, fireflies, clouds, birds, spinning fans, lantern swing, ECG trace).
 
-### Step 4: Visual Keyframe QA (Mandatory Before Full Render)
+### Step 4: Full-Timeline Visual & SVG Validation (Mandatory Before Full Render)
 
-Render 6 keyframe previews across the timeline and inspect them with `read_file`:
+Run [validate_scene.py](./scripts/validate_scene.py) to validate SVG XML/determinism AND generate labeled `4×3` contact sheets covering **every scene beat** across the entire timeline, then inspect every contact sheet with `read_file`:
 
 ```powershell
-python ".agents/skills/bangla-story-animation/scripts/render_video.py" --html "build/animation.html" --timeline "build/timeline.json" --preset parchment-drama --preview "build/preview"
+python ".agents/skills/bangla-story-animation/scripts/validate_scene.py" --html "build/animation.html" --timeline "build/timeline.json" --preset parchment-drama --samples 24 --out-dir "build/qa_sheets"
 ```
 
-Check every preview PNG for:
-- Clean Bangla font shaping (no broken conjuncts or tofu boxes).
-- No subtitle/card overlap with characters or Reels UI safe zones.
-- Expressive poses, clear visual hierarchy, and non-cluttered staging.
+Audit **every tile** on every contact sheet for:
+- Proper human-to-house/furniture scale (characters never taller than houses, seated characters solidly on cushions, zero floating feet).
+- Clean arm/character separation (no pointing arm poking through another character's face/shoulder).
+- Visual variety (insert close-ups, varied room/courtyard angles, atmospheric lighting—no flat empty sky or 60-second identical framing).
+- Clean Bangla font shaping and safe-zone subtitle clearance.
 
-Fix any visual issues in `build/animation.html` and re-verify before full render.
+Fix EVERY defect found in `build/animation.html` and re-run `validate_scene.py` until every tile passes before rendering the final MP4.
 
 ### Step 5: Render Final MP4 & Verify
 
-Pipe deterministic frames directly to `ffmpeg` and mux the user's original voiceover (optionally layering subtle SFX cues from `.agents/Extra Asseets/SFX/` via `--sfx build/sfx.json`, see [extra-assets.md](./references/extra-assets.md)):
+Pipe deterministic frames directly to `ffmpeg` and mux the user's original voiceover (optionally layering subtle SFX cues via `--sfx build/sfx.json` and an auto-ducked ambient film score via `--bgm build/bgm.mp3 --bgm-volume 0.14`, see [extra-assets.md](./references/extra-assets.md)):
 
 ```powershell
-python ".agents/skills/bangla-story-animation/scripts/render_video.py" --html "build/animation.html" --timeline "build/timeline.json" --audio "<voiceover.mp3>" --sfx "build/sfx.json" --preset parchment-drama --out "output/story.mp4"
+python ".agents/skills/bangla-story-animation/scripts/render_video.py" --html "build/animation.html" --timeline "build/timeline.json" --audio "<voiceover.mp3>" --sfx "build/sfx.json" --bgm "build/bgm.mp3" --preset moner-uthon --out "output/story.mp4"
 ```
 
 Verify the final file exists, has both video + audio streams, and matches the voiceover duration via `ffprobe`.
