@@ -27,10 +27,11 @@ Before starting, collect (or infer from the workspace):
 These 5 rules separate meaningful animated stories from robotic AI slideshows:
 
 1. **Bangladeshi cultural specificity**: Stage scenes with authentic details—grilled windows with wooden shutters, wall clocks, Bangla wall calendars (`সোমবার`), festive triangular bunting, teacups, `বাজার সদাই` bills, panjabi/lungi/saree/kurta-dupatta/hijab/tupi, `নগদ` counters, dorm bunk beds—never generic Western clip-art.
-2. **Cinematography, never static slides**:
+2. **Cinematography, Camera Zooming & Simple Transitions (Never Static Slides)**:
    - Build 3 depth planes: background room/crowd/sky, midground props/furniture, foreground characters.
    - Vary shot sizes across emotional beats: wide establishing -> medium two-shot -> dramatic foreground close-up (keeping background listeners visible at smaller scale) -> conceptual motion card.
-   - Add subtle continuous camera life (slow zoom-in during tension, gentle horizontal pan across wide scenes, soft easing on cuts).
+   - **Camera Zooming (`BanglaEngine.cameraTransform`)**: Apply subtle, continuous eased motion on every shot—slow push-in (`zoom 1.00 -> 1.06`) during tension or emotional dialogue, gentle pull-out (`1.06 -> 1.00`) for wide reveals, and smooth horizontal pans (`panX`) across wide `16:9` / `4:5` rooms.
+   - **Simple, Clean Transitions (`BanglaEngine.transitionDip`)**: Use tasteful `0.25–0.35s` soft dip-to-parchment (`#E8DFD1`) or dip-to-black (`#141210`) between scene/location changes, crisp hard cuts on dialogue back-and-forth, and smooth `easeOutBack` pop-in for stat/expense cards. Avoid flashy or robotic spin/wipe effects.
 3. **Expressive, glitch-free character acting & Storytelling vs. Dialogue Lip-Sync**:
    - Always use `BanglaEngine.POSES` (`idle`, `talking`, `pointing`, `accusing`, `phone`, `sad`, `hips`, `crossed`, `working`, `pleading`, `thinking`) and `BanglaEngine.lerpPose(poseA, poseB, alpha)` to smoothly interpolate between poses—never jump raw arm angles on a single frame.
    - Set `seated: true` whenever a character sits on a sofa, chair, or bench so legs bend properly instead of floating.
@@ -70,7 +71,7 @@ When the user supplies multi-voice audio, map each distinct voice to its matchin
 
 Write `build/storyboard.json` mapping the full voiceover duration into 4–7 second beats. Each beat defines:
 - `start`, `end`, `chapter` (short Bangla chapter pill label), `mode` (`storytelling` | `dialogue`), `speaker` (`null` or character ID)
-- `shot` (`wide`, `two-shot`, `closeup`, `card`) and `camera` (`zoomFrom`, `zoomTo`, `panXFrom`, `panXTo`)
+- `shot` (`wide`, `two-shot`, `closeup`, `card`), `camera` (`zoomFrom`, `zoomTo`, `panXFrom`, `panXTo`), and `transition` (`cut` | `dip-parchment` | `dip-black` | `card-pop`)
 - `setting` (room/outdoor/night-dorm/shop + lighting mood)
 - `cast` (who is in frame, `speaking` flag matching `mode`/`speaker`, pose, eyebrow mood, gaze)
 - `subtitle` (concise 1–2 line Bangla text + `highlight` word) or `callout` (`label`, `value`)

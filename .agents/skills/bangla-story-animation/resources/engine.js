@@ -18,6 +18,21 @@
   };
   E.esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+  // Centered camera zoom + pan transform helper (avoids manual offset math)
+  E.cameraTransform = (w, h, zoom = 1, panX = 0, panY = 0) => {
+    const tx = (w * (1 - zoom)) / 2 + panX;
+    const ty = (h * (1 - zoom)) / 2 + panY;
+    return `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${zoom.toFixed(4)})`;
+  };
+
+  // Simple smooth scene transition dip (e.g. 0.25s parchment/black cross-dip at beat boundaries)
+  E.transitionDip = (w, h, localT, beatDur, dur = 0.28, color = '#E8DFD1') => {
+    let alpha = 0;
+    if (localT < dur) alpha = 1 - E.easeInOutCubic(localT / dur);
+    else if (beatDur - localT < dur) alpha = 1 - E.easeInOutCubic((beatDur - localT) / dur);
+    return alpha > 0.01 ? `<rect width="${w}" height="${h}" fill="${color}" opacity="${(alpha * 0.72).toFixed(3)}" pointer-events="none"/>` : '';
+  };
+
   // Smooth 0..1 blink curve (never snaps in 1 frame)
   E.blinkAmount = (t, seed = 0) => {
     const cycle = 3.7 + (seed % 5) * 0.65;
