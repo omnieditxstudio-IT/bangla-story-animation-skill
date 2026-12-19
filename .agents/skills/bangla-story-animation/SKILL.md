@@ -1,4 +1,4 @@
-faster ---
+---
 name: bangla-story-animation
 description: >-
   Direct and render non-robotic, emotionally meaningful 2D vector/SVG Bangla
@@ -34,21 +34,22 @@ These 5 rules separate meaningful animated stories from robotic AI slideshows:
      - **Camera Pan Between Speakers**: Smoothly pan (`fx` from speaker A to speaker B across `0.6–1.0s`) while zoomed in (`1.25–1.45×`) during tense confrontations.
      - **Establishing Wide Pull-Out / Sweep** (`1.22 -> 1.00`) when introducing a new location.
      - **Subtle Impact Micro-Shake (`E.cameraShake`)**: Damped `0.3s` shake on peak dramatic moments.
-   - **Persistent Cast & Visual Consistency (`BanglaEngine.filmGrade`)**:
+   - **Persistent Cast, 180-Degree Continuity & Edge-Safe Camera (`BanglaEngine.filmGrade`)**:
      - Keep every character present in a scene persistent across consecutive shots (never make background characters suddenly vanish/pop back in—let the camera zoom/pan frame who is visible!).
-     - Keep characters consistent in outfit, scale, ground `y`, and left/right screen geography (180-degree film rule) across shots within the same scene.
+     - Keep characters consistent in outfit, scale, ground `y`, and strict left/right screen geography (180-degree film rule—never swap two characters' left/right sides between consecutive shots such as standing -> hugging!).
+     - Keep recurring props visually identical across states (e.g. a closed vs. opened cloth *putli* must keep the same cloth color), wrap forearms/hands solidly around held children or objects (never floating), and clamp zoomed camera focus (`fx`, `fy`) inside viewport bounds so pans never expose black canvas bars.
      - Keep environments architecturally cohesive (e.g., use `villageWeddingCourtyard` over the same village home for village weddings) and apply `BanglaEngine.filmGrade(w, h, mood, tension)` on every shot.
    - **Clean Transitions (`BanglaEngine.transitionDip`)**: Use `0.25–0.35s` soft dip-to-parchment or dip-to-black only between major scene/time jumps; use crisp cuts or camera pans within a scene.
 3. **Active, Glitch-Free Character Animation, 3/4 Profiles & Storytelling vs. Dialogue Lip-Sync**:
    - **Never leave characters frozen like cardboard**: Animate real movement every 2–4 seconds—walking into/across frame (`walk: 1` hip-pivoted stride + bob), waist-pivoted leaning/bowing (`bodyLean`, `crouch`), animated sliding tears (`E.animatedTear`), dynamic eye gaze (`gazeX`) tracking the speaker, swaying saree *anchol* (`wind`), and smooth `E.lerpPose` transitions (`idle`, `talking`, `pointing`, `accusing`, `foldHands`, `wipeTear`, `handOut`, `pleading`, `sad`, `hips`, `crossed`, `working`, `thinking`).
    - **3/4 Profiles, Scene Lighting & Cinema Portrait Close-Ups**: Use `turn: 0.35–0.45` so conversing characters face *each other* in 3/4 view, match scene atmosphere with `lightTint` (`moonlight | lamp | dawn | pale`), `rimLight`, and `shadowDir`, and cut to `E.drawPortraitCloseup(...)` on peak emotional realizations or reveals instead of over-zooming full-body rigs.
    - Set `seated: true` whenever a character sits on a sofa, chair, or bench so legs bend properly instead of floating.
-   - **Storytelling vs. Dialogue Delivery Rule (Mandatory)**: Every voiceover mixes **Storytelling** (narrator) and **Dialogue Delivery** (characters speaking, often with distinct multi-voice audio). Enable 4-shape phonetic lip-sync (`speaking: true` with continuous `rms`) **ONLY during Dialogue Delivery** and **ONLY on the exact character delivering that line**. During **Storytelling**, keep `speaking: false` on all characters.
+   - **Storytelling vs. Dialogue Delivery Rule (Mandatory)**: Every voiceover mixes **Storytelling** (narrator) and **Dialogue Delivery** (characters speaking, often with distinct multi-voice audio). Enable 4-shape phonetic lip-sync (`speaking: true` with continuous `rms`) **ONLY during Dialogue Delivery** and **ONLY on the exact character delivering that line**—including multi-speaker flashbacks (split speaker windows cleanly by quoted lines; never lip-sync on lead-in `"আব্বা বললেন"` or post-dialogue storytelling). Never keep `reaction: 'shocked'` active during a character's speaking window (it overrides mouth visemes). During **Storytelling**, keep `speaking: false` on all characters.
    - Use smooth blink curves, eyebrow mood shifts (`neutral`, `worried`, `sad`, `wistful`, `angry`, `surprised`, `happy`), and reactive background listeners (`O` mouth, head tilt).
 4. **Narrative Visual Rhythm (2–4s Shots) & Tone-Matched SFX**:
    - Never hold one static framing for 6–8 seconds; cut, pan, or dolly-in on every emotional beat (every 2–4 seconds).
    - Whenever numbers, years (`২ বছর`), or money (`৳১৫,০০০`) are emphasized, cut to or overlay a clean conceptual motion card.
-   - **Tone-Matched SFX Rule (Mandatory)**: Serious/emotional Bangla stories MUST NOT use meme, cartoon, or game-show SFX (`shock_vine_boom`, `cash_register_cha_ching`, `tada_success`, `ding_idea`, `sad_trombone`, `cartoon_bonk`, `wrong_buzzer`). Use only subtle natural foley/ambience (`birds_chirping`, `footsteps_walk`, soft `heartbeat_tension`, whisper-quiet `whoosh_transition` at `0.10–0.15` volume) or leave the human voiceover completely clean. Reserve comedic SFX strictly for explicitly lighthearted/funny scripts.
+   - **Tone-Matched Real SFX & Scene-Locked Layering Rule (Mandatory)**: Serious/emotional Bangla stories MUST NOT use meme, cartoon, or game-show SFX (`shock_vine_boom`, `cash_register_cha_ching`, `tada_success`, `ding_idea`, `sad_trombone`, `cartoon_bonk`, `wrong_buzzer`) and MUST NOT use synthetic/AI-generated numpy beeps. Whenever a needed natural foley or ambience (`night_crickets`, `frog_pond`, `door_creak`, `leaf_crunch`, `phone_ring`, `footsteps_stop`, `launch_horn`, `bus_brake`, `tin_box_open`, `paper_rustle`, etc.) is not already in `.agents/Extra Asseets/SFX/`, **download real recorded no-copyright SFX from YouTube via [fetch_sfx.py](./scripts/fetch_sfx.py)** (`yt-dlp`), trim leading silence, and normalize to `-2.5 dB`. Always set explicit `"at"` and `"duration"` on every cue in `sfx.json` (`render_video.py` auto-trims + crossfades each cue) so ambience like `night_crickets.mp3` stays strictly inside quiet night scenes and NEVER bleeds into daytime, dawn, or flashback cuts. Reserve comedic SFX strictly for explicitly lighthearted/funny scripts.
 5. **Clean, cinematic visuals & Local Bangla Typography (No Continuous Captions by Default)**:
    - **No continuous caption/subtitle bar and no top heading pills** unless the user explicitly asks for captions. Let the visual storytelling, acting, and voiceover carry the story cleanly.
    - **Rare, purposeful on-screen text only where needed**: Check locally installed Bangla fonts first (e.g., `FN Mamun Masud Unicode` for calligraphic theatrical titles, `Li Ador Noirrit` / `Ekushey Lal Sabuj` / `SolaimanLipi` for clean editorial text, falling back to `Hind Siliguri` / `Nirmala UI`). Use text sparingly for diegetic props (phone screen, land deed, shop sign), key numbers/amounts (`৳৫০,০০০`), or cohesive cinema cliffhanger/outro slates.
@@ -60,20 +61,20 @@ These 5 rules separate meaningful animated stories from robotic AI slideshows:
 
 ## 5-Step Production Workflow
 
-### Step 1: Analyze the Voiceover
+### Step 1: Launch Background Transcription & Build Visuals in Parallel
 
-Run [analyze_audio.py](./scripts/analyze_audio.py) on the user's audio file:
+**Never sit idle waiting for transcription when the user provides a written Bangla script.** Kick off [analyze_audio.py](./scripts/analyze_audio.py) in the background immediately (e.g., `WaitMsBeforeAsync: 500` after any requested `atempo` speedup):
 
 ```powershell
 python ".agents/skills/bangla-story-animation/scripts/analyze_audio.py" --audio "<voiceover.mp3>" --out "build/timeline.json" --fps 30
 ```
 
-This produces `build/timeline.json` containing:
-- `duration`, `fps`, `total_frames`
-- `segments` (Bangla text + start/end + word-level timestamps from Whisper)
-- `rms` (normalized `0.0–1.0` per-frame audio energy for exact lip-sync)
+While Whisper runs in the background, **immediately use the written Bangla script** to:
+1. Classify every quoted line (`dialogue` -> exact speaker) vs. narrator line (`storytelling` -> `speaking: false` on all characters).
+2. Lock returning characters (`build/series_cast.json`) and design any new non-cloned characters.
+3. Author bespoke environments, cinema inserts, props, foley/BGM helpers, and the visual scene functions in `build/animation.html` with clean timestamp variables (`T` / `DIALOGUE_WINDOWS`).
 
-If the user supplied a written Bangla script, reconcile any Whisper misspellings in `segments` against the script before directing.
+Once `build/timeline.json` finishes (`duration`, `fps`, `total_frames`, `segments`, `rms`), reconcile the Whisper timestamps + RMS speech islands against the written script and plug the exact seconds into `T`, `DIALOGUE_WINDOWS`, and the SFX/BGM cues—zero wasted wait time and sub-`0.1s` sync accuracy.
 
 ### Step 2: Direct the Storyboard (Classify Storytelling vs. Dialogue First)
 

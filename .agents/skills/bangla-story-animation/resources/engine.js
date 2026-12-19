@@ -789,8 +789,11 @@
 
     const foreheadLines = mood === 'angry' || mood === 'worried'
       ? `<path d="M -26 -62 Q 0 -54 26 -62 M -18 -76 Q 0 -70 18 -76" fill="none" stroke="${skinShade}" stroke-width="3" opacity="0.72" stroke-linecap="round"/>` : '';
+    const beardCol = c.beardColor || (c.hennaBeard ? '#B85A32' : hColor);
+    const beard = (c.beard || c.hennaBeard)
+      ? `<path d="M -134 26 Q -130 132 0 154 Q 130 132 134 26 Q 94 94 0 100 Q -94 94 -134 26 Z" fill="${beardCol}" stroke="${stroke}" stroke-width="3.6" opacity="0.94"/>` : '';
     const mustache = c.mustache
-      ? `<path d="M -54 46 Q -22 24 0 38 Q 22 24 54 46 Q 26 58 0 49 Q -26 58 -54 46 Z" fill="${hColor}" stroke="${stroke}" stroke-width="2.6"/>` : '';
+      ? `<path d="M -54 46 Q -22 24 0 38 Q 22 24 54 46 Q 26 58 0 49 Q -26 58 -54 46 Z" fill="${beardCol}" stroke="${stroke}" stroke-width="2.6"/>` : '';
     const glasses = c.glasses
       ? `<g fill="rgba(255,255,255,0.14)" stroke="#1E1C1A" stroke-width="5">
            <rect x="-102" y="-44" width="84" height="68" rx="16"/><rect x="18" y="-44" width="84" height="68" rx="16"/><line x1="-18" y1="-10" x2="18" y2="-10"/>
@@ -830,6 +833,7 @@
           <path d="M -94 ${-52 + b.dy + b.l[0]} Q -60 ${-64 + b.dy + (b.l[0] + b.l[1]) * 0.5} -24 ${-52 + b.dy + b.l[1]}" fill="none" stroke="${stroke}" stroke-width="7.5" stroke-linecap="round"/>
           <path d="M 24 ${-52 + b.dy + b.r[0]} Q 60 ${-64 + b.dy + (b.r[0] + b.r[1]) * 0.5} 94 ${-52 + b.dy + b.r[1]}" fill="none" stroke="${stroke}" stroke-width="7.5" stroke-linecap="round"/>
           ${glasses}
+          ${beard}
           ${mustache}
           ${mouth}
           ${rimCol ? `<path d="M 76 -126 A 140 140 0 0 1 136 38" fill="none" stroke="${rimCol}" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>` : ''}

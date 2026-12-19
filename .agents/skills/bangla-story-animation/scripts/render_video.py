@@ -179,10 +179,16 @@ def main():
                 cmd += ["-i", str(sfx_file)]
                 in_idx = next_in
                 next_in += 1
-                delay_ms = max(0, int(round(float(cue.get("at", 0)) * 1000)))
+                delay_ms = max(0, int(round(float(cue.get("at", cue.get("time", 0))) * 1000)))
                 vol = float(cue.get("volume", 0.3))
                 label = f"s{idx}"
-                filters.append(f"[{in_idx}:a]adelay={delay_ms}|{delay_ms},volume={vol}[{label}]")
+                chain = []
+                if cue.get("duration"):
+                    d = max(0.1, float(cue["duration"]))
+                    fd = min(0.45, d * 0.2)
+                    chain.append(f"atrim=0:{d:.3f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d={fd:.2f},afade=t=out:st={max(0.0, d - fd):.2f}:d={fd:.2f}")
+                chain.append(f"adelay={delay_ms}|{delay_ms},volume={vol}")
+                filters.append(f"[{in_idx}:a]{','.join(chain)}[{label}]")
                 mix_labels.append(f"[{label}]")
             filters.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0[aout]")
             cmd += ["-filter_complex", ";".join(filters), "-map", "0:v", "-map", "[aout]"]

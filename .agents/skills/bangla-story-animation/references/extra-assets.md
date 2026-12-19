@@ -18,8 +18,9 @@ All external assets live in `.agents/Extra Asseets/` (note the exact folder spel
 - **Animals (`animals/`):** `bird.svg`, `cat.svg`, `cow.svg`, `dog.svg`, `goat.svg`
 - **Props (`props/`):** `backpack.svg`, `ball.svg`, `books_stack.svg`, `potted_plant.svg`, `school_desk.svg`, `wall_clock.svg`
 
-## 3. Sound Effects (`SFX/` — 30 MP3s)
-Use tastefully at low volume (`0.18–0.38`) so the user's human Bangla voiceover always stays front and center:
+## 3. Sound Effects (`SFX/` — 41 MP3s)
+Use tastefully at low volume (`0.14–0.22` for ambient beds, `0.35–0.62` for point foley) with explicit `"at"` and `"duration"` in `sfx.json` so SFX never bleed across scene cuts. Fetch additional real no-copyright SFX anytime via `scripts/fetch_sfx.py` (`yt-dlp`):
+- **Real Recorded Foley & Night/Village Ambience (11 YouTube-sourced MP3s):** `night_crickets.mp3`, `frog_pond.mp3`, `leaf_crunch.mp3`, `torch_click.mp3`, `door_creak.mp3`, `launch_horn.mp3`, `bus_brake.mp3`, `phone_ring.mp3`, `tin_box_open.mp3`, `paper_rustle.mp3`, `footsteps_stop.mp3`
 - **Transitions & UI pops:** `whoosh_transition.mp3`, `pop_bubble.mp3`, `ding_idea.mp3`, `camera_shutter.mp3`, `magic_sparkle.mp3`, `tada_success.mp3`
 - **Drama & tension:** `heartbeat_tension.mp3`, `shock_vine_boom.mp3`, `thunder_lightning.mp3`, `crickets_awkward.mp3`, `sad_trombone.mp3`, `drumroll.mp3`, `record_scratch.mp3`
 - **Money & daily life:** `cash_register_cha_ching.mp3`, `footsteps_walk.mp3`, `birds_chirping.mp3`, `applause_clap.mp3`
